@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Values and types — the Vyrn guide</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")}</script><link rel="stylesheet" href="../vyx.css"><link rel="stylesheet" href="../style.css"><script type="module" src="../vyrn-ui.js"></script><script type="module" src="../widgets.js"></script><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/guide/values.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="Values and types"><meta property="og:description" content="Names, numbers, text and conversions, and types that carry the rule a value must pass."><meta property="og:url" content="https://vyrn-lang.github.io/guide/values.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/guide/values.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Values and types: bindings.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Values and types"><meta name="twitter:description" content="Names, numbers, text and conversions, and types that carry the rule a value must pass."><meta property="article:section" content="Docs"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Values and types","description":"Names, numbers, text and conversions, and types that carry the rule a value must pass.","url":"https://vyrn-lang.github.io/guide/values.html","image":"https://vyrn-lang.github.io/cards/guide/values.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Names, numbers, text and conversions, and types that carry the rule a value must pass."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../guide.html" data-owns="/guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/guide.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../guide.html" aria-current="true" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>The guide</summary><ul><li data-key="#First steps"><div role="group" aria-label="First steps"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>First steps</span><ul><li data-key="/guide/getting-started.html"><a href="../guide/getting-started.html"><span>Getting started</span></a></li><li data-key="/guide/coming-from.html"><a href="../guide/coming-from.html"><span>Coming from another language</span></a></li><li data-key="/guide/values.html"><a href="../guide/values.html" aria-current="page"><span>Values and types</span></a></li><li data-key="/guide/control.html"><a href="../guide/control.html"><span>Conditions and loops</span></a></li><li data-key="/guide/records.html"><a href="../guide/records.html"><span>Records and methods</span></a></li><li data-key="/guide/unions.html"><a href="../guide/unions.html"><span>Unions and match</span></a></li></ul></div></li><li data-key="#The memory model"><div role="group" aria-label="The memory model"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>The memory model</span><ul><li data-key="/guide/ownership.html"><a href="../guide/ownership.html"><span>Ownership</span></a></li><li data-key="/guide/collections.html"><a href="../guide/collections.html"><span>Arrays and maps</span></a></li><li data-key="/guide/streams.html"><a href="../guide/streams.html"><span>Streams</span></a></li></ul></div></li><li data-key="#Abstractions"><div role="group" aria-label="Abstractions"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Abstractions</span><ul><li data-key="/guide/protocols.html"><a href="../guide/protocols.html"><span>Protocols</span></a></li><li data-key="/guide/operators.html"><a href="../guide/operators.html"><span>Operators on your types</span></a></li><li data-key="/guide/generics.html"><a href="../guide/generics.html"><span>Generics</span></a></li><li data-key="/guide/functions.html"><a href="../guide/functions.html"><span>Function values and closures</span></a></li><li data-key="/guide/modules.html"><a href="../guide/modules.html"><span>Modules and imports</span></a></li></ul></div></li><li data-key="#Programs"><div role="group" aria-label="Programs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Programs</span><ul><li data-key="/guide/errors.html"><a href="../guide/errors.html"><span>Errors</span></a></li><li data-key="/guide/json.html"><a href="../guide/json.html"><span>JSON and validation</span></a></li><li data-key="/guide/files.html"><a href="../guide/files.html"><span>Files</span></a></li><li data-key="/guide/cli.html"><a href="../guide/cli.html"><span>Command-line programs</span></a></li><li data-key="/guide/patterns.html"><a href="../guide/patterns.html"><span>Regular expressions</span></a></li><li data-key="/guide/logging.html"><a href="../guide/logging.html"><span>Logging</span></a></li><li data-key="/guide/tasks.html"><a href="../guide/tasks.html"><span>Waiting and tasks</span></a></li><li data-key="/guide/clock.html"><a href="../guide/clock.html"><span>Time, random numbers and settings</span></a></li><li data-key="/guide/generators.html"><a href="../guide/generators.html"><span>Generators and annotations</span></a></li></ul></div></li><li data-key="#Speed"><div role="group" aria-label="Speed"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M16 8v8l4 4"/></g></svg></span>Speed</span><ul><li data-key="/guide/profiling.html"><a href="../guide/profiling.html"><span>Find what is slow</span></a></li><li data-key="/guide/threads.html"><a href="../guide/threads.html"><span>Work on every CPU</span></a></li><li data-key="/guide/gpu.html"><a href="../guide/gpu.html"><span>Run it on the GPU</span></a></li><li data-key="/guide/simd.html"><a href="../guide/simd.html"><span>Four numbers at once</span></a></li></ul></div></li><li data-key="#Proofs"><div role="group" aria-label="Proofs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>Proofs</span><ul><li data-key="/guide/rules.html"><a href="../guide/rules.html"><span>Rules the compiler proves</span></a></li><li data-key="/guide/invariants.html"><a href="../guide/invariants.html"><span>Helping the prover</span></a></li><li data-key="/guide/theorems.html"><a href="../guide/theorems.html"><span>A first theorem</span></a></li><li data-key="/guide/induction.html"><a href="../guide/induction.html"><span>Induction and cases</span></a></li><li data-key="/guide/laws.html"><a href="../guide/laws.html"><span>Laws</span></a></li><li data-key="/guide/proved.html"><a href="../guide/proved.html"><span>A proved module</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/guide.html"><a href="../guide.html">Guide</a></li><li><span aria-current="page">Chapter 3 of 33</span></li></ol></nav><div class="docutils"><a class="btn" href="../guide/values.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../guide/values.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../guide/values.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fguide%2Fvalues.md%20%28the%20Vyrn%20documentation%20page%20%22Values%20and%20types%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">Values and types</h1><p class="lede">Names, numbers, text and conversions, and types that carry the rule a value must pass.</p></section><section class="band" id="names" data-key="names"><h2>Names</h2><div><p><code>let</code> names a value once. <code>let mut</code> names a place you may assign again. Assigning to a plain <code>let</code> is an error, so a reader knows at the declaration whether a value can change.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/bindings.vyrn">site/guide/bindings.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// `let` names a value once. `let mut` names a place you can assign again.</span>
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> name = <span class="s">&quot;Ada&quot;</span>
+    <span class="k">let</span> <span class="k">mut</span> visits = <span class="n">1</span>
+    visits = visits + <span class="n">1</span>
+
+    <span class="c">// The same name again is a new binding, here with another type.</span>
+    <span class="k">let</span> visits = <span class="s">&quot;</span><span class="i">\{</span>visits<span class="i">}</span><span class="s"> visits&quot;</span>
+    <span class="k">return</span> <span class="s">&quot;</span><span class="i">\{</span>name<span class="i">}</span><span class="s">: </span><span class="i">\{</span>visits<span class="i">}</span><span class="s">&quot;</span>
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="17" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// `let` names a value once. `let mut` names a place you can assign again.
+export fn demo() -&gt; String {
+    let name = "Ada"
+    let mut visits = 1
+    visits = visits + 1
+
+    // The same name again is a new binding, here with another type.
+    let visits = "\{visits} visits"
+    return "\{name}: \{visits}"
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">Ada: 2 visits</span></div></div><p>A type comes from the value. Write one where you want another: <code>let small: Int8 = 100</code>.</p></div></section><section class="band" id="numbers" data-key="numbers"><h2>Numbers</h2><div><p>A number type states its width: <code>Int8</code> to <code>Int64</code>, <code>UInt8</code> to <code>UInt64</code>, <code>Float32</code> and <code>Float64</code>. A plain <code>42</code> is an <code>Int64</code>, and a plain <code>2.5</code> is a <code>Float64</code>.</p><p>Two numbers in one sum have the same type. A conversion is a call named after the target, so you can see each place where a value may change.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/numbers.vyrn">site/guide/numbers.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// Every number type states its width. There is no unsized `Int`.</span>
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> small: <span class="t">Int8</span> = <span class="n">100</span>
+    <span class="k">let</span> count: <span class="t">Int64</span> = <span class="n">9007199254740993</span>
+    <span class="k">let</span> ratio: <span class="t">Float64</span> = <span class="n">0.1</span> + <span class="n">0.2</span>
+    <span class="k">let</span> flag = <span class="n">7</span> &gt; <span class="n">3</span>
+
+    <span class="c">// A conversion is written, never implied.</span>
+    <span class="k">let</span> widened = <span class="t">Int64</span>(small) + <span class="n">1</span>
+
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([
+        <span class="s">&quot;small  </span><span class="i">\{</span>small<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;widened </span><span class="i">\{</span>widened<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;count  </span><span class="i">\{</span>count<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;ratio  </span><span class="i">\{</span>ratio<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;flag   </span><span class="i">\{</span>flag<span class="i">}</span><span class="s">&quot;</span>,
+    ], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="26" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// Every number type states its width. There is no unsized `Int`.
+
+export fn demo() -&gt; String {
+    let small: Int8 = 100
+    let count: Int64 = 9007199254740993
+    let ratio: Float64 = 0.1 + 0.2
+    let flag = 7 &gt; 3
+
+    // A conversion is written, never implied.
+    let widened = Int64(small) + 1
+
+    return String.join([
+        "small  \{small}",
+        "widened \{widened}",
+        "count  \{count}",
+        "ratio  \{ratio}",
+        "flag   \{flag}",
+    ], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">small  100</span>
+<span class="ol">widened 101</span>
+<span class="ol">count  9007199254740993</span>
+<span class="ol">ratio  0.30000000000000004</span>
+<span class="ol">flag   true</span></div></div><p>Some results may surprise you:</p><ul><li>Integers wrap at their width. There is no overflow error.</li><li><code>/</code> on integers drops the fraction, and dividing by zero stops the program.</li><li>A conversion to a smaller type cuts the value.</li><li><code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is what a <code>Float64</code> holds, in the fewest digits that read back the same. To print two decimals, call <code>toFixed(x, 2)</code> from <a href="../docs/std/num.html">std/num</a>.</li></ul><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/integers.vyrn">site/guide/integers.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// Each integer type wraps at its own width. A literal takes the type of the</span>
+<span class="c">// value beside it.</span>
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> top: <span class="t">Int8</span> = <span class="n">127</span>
+    <span class="k">let</span> byte = <span class="t">UInt8</span>(<span class="n">300</span>)
+    <span class="k">let</span> mask = <span class="n">0b1111_0000</span> &amp; <span class="n">0xff</span>
+    <span class="k">let</span> cut = <span class="t">Int64</span>(<span class="n">2.9</span>)
+
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([
+        <span class="s">&quot;127 + 1 as Int8      </span><span class="i">\{</span>top + <span class="n">1</span><span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;300 as UInt8         </span><span class="i">\{</span>byte<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;7 / 2 and 7 % 2      </span><span class="i">\{</span><span class="n">7</span> / <span class="n">2</span><span class="i">}</span><span class="s"> and </span><span class="i">\{</span><span class="n">7</span> % <span class="n">2</span><span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;-7 % 2               </span><span class="i">\{</span>-<span class="n">7</span> % <span class="n">2</span><span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;0b1111_0000 &amp; 0xff   </span><span class="i">\{</span>mask<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;2.9 as Int64         </span><span class="i">\{</span>cut<span class="i">}</span><span class="s">&quot;</span>,
+    ], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="24" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// Each integer type wraps at its own width. A literal takes the type of the
+// value beside it.
+export fn demo() -&gt; String {
+    let top: Int8 = 127
+    let byte = UInt8(300)
+    let mask = 0b1111_0000 &amp; 0xff
+    let cut = Int64(2.9)
+
+    return String.join([
+        "127 + 1 as Int8      \{top + 1}",
+        "300 as UInt8         \{byte}",
+        "7 / 2 and 7 % 2      \{7 / 2} and \{7 % 2}",
+        "-7 % 2               \{-7 % 2}",
+        "0b1111_0000 &amp; 0xff   \{mask}",
+        "2.9 as Int64         \{cut}",
+    ], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">127 + 1 as Int8      -128</span>
+<span class="ol">300 as UInt8         44</span>
+<span class="ol">7 / 2 and 7 % 2      3 and 1</span>
+<span class="ol">-7 % 2               -1</span>
+<span class="ol">0b1111_0000 &amp; 0xff   240</span>
+<span class="ol">2.9 as Int64         2</span></div></div><p>When a value must not wrap or be cut, give it a type with a rule, as below, or see <a href="../guide/rules.html">Rules the compiler proves</a>.</p></div></section><section class="band" id="bool" data-key="bool"><h2>True and false</h2><div><p>A <code>Bool</code> is <code>true</code> or <code>false</code>. Combine them with <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>. A number or a text is never a condition: write <code>n != 0</code>.</p></div></section><section class="band" id="text" data-key="text"><h2>Text</h2><div><p>A <code>String</code> is UTF-8. <code>byteLength</code> counts bytes, and <code>charCount()</code> counts characters. They agree on plain English text and differ on the rest.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/text.vyrn">site/guide/text.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A String is UTF-8 bytes. `byteLength` counts bytes, `charCount()` counts</span>
+<span class="c">// characters, and the two differ the moment the text leaves ASCII.</span>
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> name = <span class="s">&quot;Ada&quot;</span>
+    <span class="k">let</span> mixed = <span class="s">&quot;naïve&quot;</span>
+    <span class="k">let</span> parts = <span class="s">&quot;a,b,c&quot;</span>.<span class="f">split</span>(<span class="s">&quot;,&quot;</span>)
+    <span class="k">let</span> rejoined = <span class="t">String</span>.<span class="f">join</span>(parts, <span class="s">&quot; + &quot;</span>)
+
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([
+        <span class="s">&quot;upper     </span><span class="i">\{</span>name.<span class="f">toUpper</span>()<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;bytes     </span><span class="i">\{</span>mixed.byteLength<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;chars     </span><span class="i">\{</span>mixed.<span class="f">charCount</span>()<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;parts     </span><span class="i">\{</span>parts.length<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="s">&quot;rejoined  </span><span class="i">\{</span>rejoined<span class="i">}</span><span class="s">&quot;</span>,
+    ], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="24" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A String is UTF-8 bytes. `byteLength` counts bytes, `charCount()` counts
+// characters, and the two differ the moment the text leaves ASCII.
+
+export fn demo() -&gt; String {
+    let name = "Ada"
+    let mixed = "naïve"
+    let parts = "a,b,c".split(",")
+    let rejoined = String.join(parts, " + ")
+
+    return String.join([
+        "upper     \{name.toUpper()}",
+        "bytes     \{mixed.byteLength}",
+        "chars     \{mixed.charCount()}",
+        "parts     \{parts.length}",
+        "rejoined  \{rejoined}",
+    ], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">upper     ADA</span>
+<span class="ol">bytes     6</span>
+<span class="ol">chars     5</span>
+<span class="ol">parts     3</span>
+<span class="ol">rejoined  a + b + c</span></div></div><p>Every position in a string is a count of bytes. <code>slice</code> tells you when a cut would fall inside a character, and <code>substring</code> is for positions you got from a search.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/textparts.vyrn">site/guide/textparts.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// Offsets into a String are byte offsets. `slice` refuses to cut a character</span>
+<span class="c">// in half, and `chars` walks the characters.</span>
+<span class="k">import</span> { <span class="t">OutOfRange</span>, <span class="t">SplitsCharacter</span> } <span class="k">from</span> <span class="s">&quot;std/strings&quot;</span>
+
+<span class="k">fn</span> <span class="f">firstWord</span>(s: <span class="t">String</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> s.<span class="f">indexOf</span>(<span class="s">&quot; &quot;</span>) {
+        <span class="t">Some</span>(at) =&gt; s.<span class="f">substring</span>(<span class="n">0</span>, at),
+        <span class="t">None</span> =&gt; s.<span class="f">copy</span>(),
+    }
+}
+
+<span class="k">fn</span> <span class="f">cut</span>(s: <span class="t">String</span>, from: <span class="t">Int64</span>, to: <span class="t">Int64</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> s.<span class="f">slice</span>(from, to) {
+        <span class="t">Ok</span>(part) =&gt; part,
+        <span class="t">Err</span>(<span class="t">OutOfRange</span>(at)) =&gt; <span class="s">&quot;</span><span class="i">\{</span>at<span class="i">}</span><span class="s"> is outside the text&quot;</span>,
+        <span class="t">Err</span>(<span class="t">SplitsCharacter</span>(at)) =&gt; <span class="s">&quot;</span><span class="i">\{</span>at<span class="i">}</span><span class="s"> is inside a character&quot;</span>,
+    }
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> line = <span class="s">&quot;  naïve plan  &quot;</span>.<span class="f">trim</span>()
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([
+        <span class="f">firstWord</span>(line),
+        <span class="f">cut</span>(line, <span class="n">0</span>, <span class="n">3</span>),
+        <span class="f">cut</span>(line, <span class="n">0</span>, <span class="n">2</span>),
+        <span class="s">&quot;byte 0 is </span><span class="i">\{</span>line[<span class="n">0</span>]<span class="i">}</span><span class="s">, and there are </span><span class="i">\{</span>line.<span class="f">chars</span>().length<span class="i">}</span><span class="s"> characters&quot;</span>,
+        <span class="s">&quot;7&quot;</span>.<span class="f">padStart</span>(<span class="n">3</span>, <span class="s">&quot;0&quot;</span>),
+        <span class="s">&quot;plan&quot;</span> + <span class="s">&quot;s&quot;</span>,
+    ], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="37" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// Offsets into a String are byte offsets. `slice` refuses to cut a character
+// in half, and `chars` walks the characters.
+import { OutOfRange, SplitsCharacter } from "std/strings"
+
+fn firstWord(s: String) -&gt; String {
+    return match s.indexOf(" ") {
+        Some(at) =&gt; s.substring(0, at),
+        None =&gt; s.copy(),
+    }
+}
+
+fn cut(s: String, from: Int64, to: Int64) -&gt; String {
+    return match s.slice(from, to) {
+        Ok(part) =&gt; part,
+        Err(OutOfRange(at)) =&gt; "\{at} is outside the text",
+        Err(SplitsCharacter(at)) =&gt; "\{at} is inside a character",
+    }
+}
+
+export fn demo() -&gt; String {
+    let line = "  naïve plan  ".trim()
+    return String.join([
+        firstWord(line),
+        cut(line, 0, 3),
+        cut(line, 0, 2),
+        "byte 0 is \{line[0]}, and there are \{line.chars().length} characters",
+        "7".padStart(3, "0"),
+        "plan" + "s",
+    ], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">naïve</span>
+<span class="ol">3 is inside a character</span>
+<span class="ol">na</span>
+<span class="ol">byte 0 is 110, and there are 10 characters</span>
+<span class="ol">007</span>
+<span class="ol">plans</span></div></div><p><a href="../docs/std/strings.html">std/strings</a> lists the rest.</p></div></section><section class="band" id="validated" data-key="validated"><h2>Types with a rule</h2><div><p><code>where</code> gives a type a rule. <code>value</code> is the value being checked.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/validated.vyrn">site/guide/validated.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A `where` clause is part of the type. The compiler proves a constant or</span>
+<span class="c">// refuses it, and `Age?(n)` is the total form for input nobody controls.</span>
+
+<span class="k">type</span> <span class="t">Age</span> = <span class="t">Int64</span> <span class="k">where</span> value &gt;= <span class="n">18</span>
+
+<span class="k">fn</span> <span class="f">admit</span>(n: <span class="t">Int64</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> <span class="t">Age</span>?(n) {
+        <span class="t">Some</span>(a) =&gt; <span class="s">&quot;admitted at </span><span class="i">\{</span>a<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="t">None</span> =&gt; <span class="s">&quot;refused at </span><span class="i">\{</span>n<span class="i">}</span><span class="s">&quot;</span>,
+    }
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> ok = <span class="t">Age</span>(<span class="n">30</span>) <span class="c">// proven while it compiles, so no check is emitted</span>
+    <span class="c">// let bad = Age(5) // the compiler refuses this line</span>
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([<span class="s">&quot;ok </span><span class="i">\{</span>ok<span class="i">}</span><span class="s">&quot;</span>, <span class="f">admit</span>(<span class="n">25</span>), <span class="f">admit</span>(<span class="n">5</span>)], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="24" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A `where` clause is part of the type. The compiler proves a constant or
+// refuses it, and `Age?(n)` is the total form for input nobody controls.
+
+type Age = Int64 where value &gt;= 18
+
+fn admit(n: Int64) -&gt; String {
+    return match Age?(n) {
+        Some(a) =&gt; "admitted at \{a}",
+        None =&gt; "refused at \{n}",
+    }
+}
+
+export fn demo() -&gt; String {
+    let ok = Age(30) // proven while it compiles, so no check is emitted
+    // let bad = Age(5) // the compiler refuses this line
+    return String.join(["ok \{ok}", admit(25), admit(5)], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">ok 30</span>
+<span class="ol">admitted at 25</span>
+<span class="ol">refused at 5</span></div></div><p><code>Age(30)</code> is checked while the program compiles. <code>Age(5)</code> is refused then too:</p><pre class="code">$ vyrn check site/refused/tooyoung.vyrn
+site/refused/tooyoung.vyrn:4:13: 5 does not satisfy `Age` (predicate `where value &gt;= 18` is false)</pre><p>A value the program reads is not known yet, so ask with <code>Age?(n)</code>, which gives an <code>Option&lt;Age&gt;</code>. After that, no function that takes an <code>Age</code> checks it again.</p></div></section><nav aria-label="Chapters" class="pager"><a rel="prev" href="../guide/coming-from.html" data-key="prev"><span class="eyebrow">Previous</span> Coming from another language</a><a rel="next" href="../guide/control.html" data-key="next"><span class="eyebrow">Next</span> Conditions and loops</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#names"><a href="#names">Names</a></li><li data-key="#numbers"><a href="#numbers">Numbers</a></li><li data-key="#bool"><a href="#bool">True and false</a></li><li data-key="#text"><a href="#text">Text</a></li><li data-key="#validated"><a href="#validated">Types with a rule</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>

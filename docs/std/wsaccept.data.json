@@ -1,0 +1,1 @@
+{"page":"/docs/std/:module","title":"std/wsaccept — Vyrn","props":{"name":"wsaccept","intro":{"TrustedMarkup":{"value":"<p>How a server proves in its handshake that it speaks WebSocket: <code>std/http</code> writes the answer and <code>std/wsclient</code> checks it.</p>"}},"entries":[]},"params":{"module":"wsaccept"}}

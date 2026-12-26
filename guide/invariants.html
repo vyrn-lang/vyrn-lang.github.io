@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Helping the prover — the Vyrn guide</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")}</script><link rel="stylesheet" href="../vyx.css"><link rel="stylesheet" href="../style.css"><script type="module" src="../vyrn-ui.js"></script><script type="module" src="../widgets.js"></script><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/guide/invariants.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="Helping the prover"><meta property="og:description" content="State what a loop keeps true, prove that it ends, and carry the fact that an array is sorted from the sort to the search."><meta property="og:url" content="https://vyrn-lang.github.io/guide/invariants.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/guide/invariants.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Helping the prover: invariants.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Helping the prover"><meta name="twitter:description" content="State what a loop keeps true, prove that it ends, and carry the fact that an array is sorted from the sort to the search."><meta property="article:section" content="Docs"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Helping the prover","description":"State what a loop keeps true, prove that it ends, and carry the fact that an array is sorted from the sort to the search.","url":"https://vyrn-lang.github.io/guide/invariants.html","image":"https://vyrn-lang.github.io/cards/guide/invariants.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="State what a loop keeps true, prove that it ends, and carry the fact that an array is sorted from the sort to the search."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../guide.html" data-owns="/guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/guide.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../guide.html" aria-current="true" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>The guide</summary><ul><li data-key="#First steps"><div role="group" aria-label="First steps"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>First steps</span><ul><li data-key="/guide/getting-started.html"><a href="../guide/getting-started.html"><span>Getting started</span></a></li><li data-key="/guide/coming-from.html"><a href="../guide/coming-from.html"><span>Coming from another language</span></a></li><li data-key="/guide/values.html"><a href="../guide/values.html"><span>Values and types</span></a></li><li data-key="/guide/control.html"><a href="../guide/control.html"><span>Conditions and loops</span></a></li><li data-key="/guide/records.html"><a href="../guide/records.html"><span>Records and methods</span></a></li><li data-key="/guide/unions.html"><a href="../guide/unions.html"><span>Unions and match</span></a></li></ul></div></li><li data-key="#The memory model"><div role="group" aria-label="The memory model"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>The memory model</span><ul><li data-key="/guide/ownership.html"><a href="../guide/ownership.html"><span>Ownership</span></a></li><li data-key="/guide/collections.html"><a href="../guide/collections.html"><span>Arrays and maps</span></a></li><li data-key="/guide/streams.html"><a href="../guide/streams.html"><span>Streams</span></a></li></ul></div></li><li data-key="#Abstractions"><div role="group" aria-label="Abstractions"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Abstractions</span><ul><li data-key="/guide/protocols.html"><a href="../guide/protocols.html"><span>Protocols</span></a></li><li data-key="/guide/operators.html"><a href="../guide/operators.html"><span>Operators on your types</span></a></li><li data-key="/guide/generics.html"><a href="../guide/generics.html"><span>Generics</span></a></li><li data-key="/guide/functions.html"><a href="../guide/functions.html"><span>Function values and closures</span></a></li><li data-key="/guide/modules.html"><a href="../guide/modules.html"><span>Modules and imports</span></a></li></ul></div></li><li data-key="#Programs"><div role="group" aria-label="Programs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Programs</span><ul><li data-key="/guide/errors.html"><a href="../guide/errors.html"><span>Errors</span></a></li><li data-key="/guide/json.html"><a href="../guide/json.html"><span>JSON and validation</span></a></li><li data-key="/guide/files.html"><a href="../guide/files.html"><span>Files</span></a></li><li data-key="/guide/cli.html"><a href="../guide/cli.html"><span>Command-line programs</span></a></li><li data-key="/guide/patterns.html"><a href="../guide/patterns.html"><span>Regular expressions</span></a></li><li data-key="/guide/logging.html"><a href="../guide/logging.html"><span>Logging</span></a></li><li data-key="/guide/tasks.html"><a href="../guide/tasks.html"><span>Waiting and tasks</span></a></li><li data-key="/guide/clock.html"><a href="../guide/clock.html"><span>Time, random numbers and settings</span></a></li><li data-key="/guide/generators.html"><a href="../guide/generators.html"><span>Generators and annotations</span></a></li></ul></div></li><li data-key="#Speed"><div role="group" aria-label="Speed"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M16 8v8l4 4"/></g></svg></span>Speed</span><ul><li data-key="/guide/profiling.html"><a href="../guide/profiling.html"><span>Find what is slow</span></a></li><li data-key="/guide/threads.html"><a href="../guide/threads.html"><span>Work on every CPU</span></a></li><li data-key="/guide/gpu.html"><a href="../guide/gpu.html"><span>Run it on the GPU</span></a></li><li data-key="/guide/simd.html"><a href="../guide/simd.html"><span>Four numbers at once</span></a></li></ul></div></li><li data-key="#Proofs"><div role="group" aria-label="Proofs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>Proofs</span><ul><li data-key="/guide/rules.html"><a href="../guide/rules.html"><span>Rules the compiler proves</span></a></li><li data-key="/guide/invariants.html"><a href="../guide/invariants.html" aria-current="page"><span>Helping the prover</span></a></li><li data-key="/guide/theorems.html"><a href="../guide/theorems.html"><span>A first theorem</span></a></li><li data-key="/guide/induction.html"><a href="../guide/induction.html"><span>Induction and cases</span></a></li><li data-key="/guide/laws.html"><a href="../guide/laws.html"><span>Laws</span></a></li><li data-key="/guide/proved.html"><a href="../guide/proved.html"><span>A proved module</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/guide.html"><a href="../guide.html">Guide</a></li><li><span aria-current="page">Chapter 29 of 33</span></li></ol></nav><div class="docutils"><a class="btn" href="../guide/invariants.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../guide/invariants.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../guide/invariants.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fguide%2Finvariants.md%20%28the%20Vyrn%20documentation%20page%20%22Helping%20the%20prover%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">Helping the prover</h1><p class="lede">State what a loop keeps true, prove that it ends, and carry the fact that an array is sorted from the sort to the search.</p></section><section class="band" id="invariants" data-key="invariants"><h2>Loop invariants</h2><div><p>The compiler finds simple facts about a loop, such as the range of its counter. State the others in a <code>where</code> after the loop's condition: what holds at the start of every turn. The compiler proves it twice: where the loop starts, and where a turn ends.</p><p><code>all(k in a..b, P)</code> says that <code>P</code> holds for every <code>k</code> in the range. <code>any</code> says that it holds for one.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/invariants.vyrn">site/guide/invariants.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A loop&#39;s clause says what holds at the head of every turn. The prover</span>
+<span class="c">// checks it once where the loop starts and once where a turn ends.</span>
+
+<span class="c">/// The largest element: at least every element, and equal to one of them.</span>
+<span class="k">fn</span> <span class="f">maxOf</span>(xs: <span class="t">Array</span>&lt;<span class="t">Int64</span>&gt; <span class="k">where</span> value.length &gt;= <span class="n">1</span>) -&gt; <span class="t">Int64</span>
+<span class="k">where</span> <span class="k">all</span>(k <span class="k">in</span> <span class="n">0</span>..xs.length, xs[k] &lt;= value) &amp;&amp; <span class="k">any</span>(k <span class="k">in</span> <span class="n">0</span>..xs.length, xs[k] == value) {
+    <span class="k">let</span> <span class="k">mut</span> m = xs[<span class="n">0</span>]
+    <span class="k">let</span> <span class="k">mut</span> i = <span class="n">1</span>
+    <span class="k">while</span> i &lt; xs.length
+    <span class="k">where</span> <span class="n">1</span> &lt;= i &amp;&amp; i &lt;= xs.length &amp;&amp; <span class="k">all</span>(k <span class="k">in</span> <span class="n">0</span>..i, xs[k] &lt;= m) &amp;&amp; <span class="k">any</span>(k <span class="k">in</span> <span class="n">0</span>..i, xs[k] == m) {
+        <span class="k">if</span> m &lt; xs[i] {
+            m = xs[i]
+        }
+        i = i + <span class="n">1</span>
+    }
+    <span class="k">return</span> m
+}
+
+<span class="c">/// The measure falls on every turn, so the loop ends.</span>
+<span class="k">fn</span> <span class="f">halvings</span>(n: <span class="t">Int64</span> <span class="k">where</span> value &gt;= <span class="n">0</span>) -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> k = n
+    <span class="k">let</span> <span class="k">mut</span> steps = <span class="n">0</span>
+    <span class="k">while</span> k &gt; <span class="n">0</span> <span class="k">where</span> k &gt;= <span class="n">0</span> &amp;&amp; <span class="f">decreases</span>(k) {
+        k = k / <span class="n">2</span>
+        steps = steps + <span class="n">1</span>
+    }
+    <span class="k">return</span> steps
+}
+
+<span class="c">/// A product is beyond the default proof, so the case names a tactic.</span>
+<span class="k">fn</span> <span class="f">sumOdd</span>(n: <span class="t">Int64</span> <span class="k">where</span> value &gt;= <span class="n">0</span> &amp;&amp; value &lt; <span class="n">1000</span>) -&gt; <span class="t">Int64</span> <span class="k">where</span> value == n * n {
+    <span class="k">let</span> <span class="k">mut</span> s = <span class="n">0</span>
+    <span class="k">let</span> <span class="k">mut</span> i = <span class="n">0</span>
+    <span class="k">while</span> i &lt; n <span class="k">where</span> <span class="n">0</span> &lt;= i &amp;&amp; i &lt;= n &amp;&amp; s == i * i &amp;&amp; <span class="f">decreases</span>(n - i) {
+        s = s + <span class="n">2</span> * i + <span class="n">1</span>
+        i = i + <span class="n">1</span>
+    }
+    <span class="k">return</span> s
+} <span class="k">proof</span> {
+    <span class="k">case</span> loop.keeps =&gt; <span class="k">ring</span>
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="s">&quot;</span><span class="i">\{</span><span class="f">maxOf</span>([<span class="n">3</span>, <span class="n">9</span>, <span class="n">4</span>])<span class="i">}</span><span class="s"> </span><span class="i">\{</span><span class="f">halvings</span>(<span class="n">100</span>)<span class="i">}</span><span class="s"> </span><span class="i">\{</span><span class="f">sumOdd</span>(<span class="n">10</span>)<span class="i">}</span><span class="s">&quot;</span>
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="52" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A loop's clause says what holds at the head of every turn. The prover
+// checks it once where the loop starts and once where a turn ends.
+
+/// The largest element: at least every element, and equal to one of them.
+fn maxOf(xs: Array&lt;Int64&gt; where value.length &gt;= 1) -&gt; Int64
+where all(k in 0..xs.length, xs[k] &lt;= value) &amp;&amp; any(k in 0..xs.length, xs[k] == value) {
+    let mut m = xs[0]
+    let mut i = 1
+    while i &lt; xs.length
+    where 1 &lt;= i &amp;&amp; i &lt;= xs.length &amp;&amp; all(k in 0..i, xs[k] &lt;= m) &amp;&amp; any(k in 0..i, xs[k] == m) {
+        if m &lt; xs[i] {
+            m = xs[i]
+        }
+        i = i + 1
+    }
+    return m
+}
+
+/// The measure falls on every turn, so the loop ends.
+fn halvings(n: Int64 where value &gt;= 0) -&gt; Int64 {
+    let mut k = n
+    let mut steps = 0
+    while k &gt; 0 where k &gt;= 0 &amp;&amp; decreases(k) {
+        k = k / 2
+        steps = steps + 1
+    }
+    return steps
+}
+
+/// A product is beyond the default proof, so the case names a tactic.
+fn sumOdd(n: Int64 where value &gt;= 0 &amp;&amp; value &lt; 1000) -&gt; Int64 where value == n * n {
+    let mut s = 0
+    let mut i = 0
+    while i &lt; n where 0 &lt;= i &amp;&amp; i &lt;= n &amp;&amp; s == i * i &amp;&amp; decreases(n - i) {
+        s = s + 2 * i + 1
+        i = i + 1
+    }
+    return s
+} proof {
+    case loop.keeps =&gt; ring
+}
+
+export fn demo() -&gt; String {
+    return "\{maxOf([3, 9, 4])} \{halvings(100)} \{sumOdd(10)}"
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">9 7 100</span></div></div><p>An invariant never runs, so one that the compiler cannot prove is an error. The message names the line where it may fail.</p></div></section><section class="band" id="measure" data-key="measure"><h2>Loops that end</h2><div><p><code>decreases(m)</code> names a number that is never negative and falls on every turn. A loop with one ends.</p></div></section><section class="band" id="proof" data-key="proof"><h2>A proof block</h2><div><p><code>sumOdd</code> states a product, and products are beyond the default proof. The <code>proof</code> block names the case that is left and the tactic for it: <code>loop.keeps</code> is the end of a turn, and <code>ring</code> does algebra. <a href="https://github.com/vyrn-lang/vyrn/blob/main/docs/tactics.md">docs/tactics.md</a> lists every tactic.</p></div></section><section class="band" id="sorted" data-key="sorted"><h2>Facts about order</h2><div><p><code>sorted</code> is a fact about a whole array. <code>sort</code> proves it of its result, and <code>lowerBound</code> asks for it. A search of an array that nobody sorted is a compile error.</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/sortedfacts.vyrn">site/guide/sortedfacts.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A clause can state that an array is in order. `sort` proves the fact of its</span>
+<span class="c">// result, `lowerBound` asks for it, and nothing checks it at run time.</span>
+<span class="k">import</span> { <span class="t">Asc</span>, sort, sorted, lowerBound } <span class="k">from</span> <span class="s">&quot;std/order&quot;</span>
+
+<span class="c">/// How many of `xs` are below `limit`.</span>
+<span class="k">fn</span> <span class="f">below</span>(xs: <span class="t">Array</span>&lt;<span class="t">Int64</span>&gt; <span class="k">where</span> sorted&lt;<span class="t">Asc</span>&lt;<span class="t">Int64</span>&gt;&gt;(value), limit: <span class="t">Int64</span>) -&gt; <span class="t">Int64</span> {
+    <span class="k">return</span> lowerBound&lt;<span class="t">Asc</span>&lt;<span class="t">Int64</span>&gt;&gt;(xs, limit)
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> times = sort&lt;<span class="t">Asc</span>&lt;<span class="t">Int64</span>&gt;&gt;([<span class="n">40</span>, <span class="n">10</span>, <span class="n">30</span>, <span class="n">20</span>])
+    <span class="c">// below([40, 10], 25) is refused: nothing shows that array is sorted.</span>
+    <span class="k">return</span> <span class="s">&quot;</span><span class="i">\{</span><span class="f">below</span>(times, <span class="n">25</span>)<span class="i">}</span><span class="s"> of </span><span class="i">\{</span>times.length<span class="i">}</span><span class="s"> are below 25&quot;</span>
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="21" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A clause can state that an array is in order. `sort` proves the fact of its
+// result, `lowerBound` asks for it, and nothing checks it at run time.
+import { Asc, sort, sorted, lowerBound } from "std/order"
+
+/// How many of `xs` are below `limit`.
+fn below(xs: Array&lt;Int64&gt; where sorted&lt;Asc&lt;Int64&gt;&gt;(value), limit: Int64) -&gt; Int64 {
+    return lowerBound&lt;Asc&lt;Int64&gt;&gt;(xs, limit)
+}
+
+export fn demo() -&gt; String {
+    let times = sort&lt;Asc&lt;Int64&gt;&gt;([40, 10, 30, 20])
+    // below([40, 10], 25) is refused: nothing shows that array is sorted.
+    return "\{below(times, 25)} of \{times.length} are below 25"
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">2 of 4 are below 25</span></div></div><p><a href="../docs/std/order.html">std/order</a> has the orders: by a field, in reverse, and one after another.</p></div></section><section class="band" id="helpers" data-key="helpers"><h2>Split a long proof</h2><div><p>If the compiler cannot show a rule, put the middle step in the result clause of a small function and call it. The caller then has a fact to start from.</p></div></section><nav aria-label="Chapters" class="pager"><a rel="prev" href="../guide/rules.html" data-key="prev"><span class="eyebrow">Previous</span> Rules the compiler proves</a><a rel="next" href="../guide/theorems.html" data-key="next"><span class="eyebrow">Next</span> A first theorem</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#invariants"><a href="#invariants">Loop invariants</a></li><li data-key="#measure"><a href="#measure">Loops that end</a></li><li data-key="#proof"><a href="#proof">A proof block</a></li><li data-key="#sorted"><a href="#sorted">Facts about order</a></li><li data-key="#helpers"><a href="#helpers">Split a long proof</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>

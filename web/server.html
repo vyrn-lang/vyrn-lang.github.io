@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A web server — Vyrn docs</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")}</script><link rel="stylesheet" href="../vyx.css"><link rel="stylesheet" href="../style.css"><script type="module" src="../vyrn-ui.js"></script><script type="module" src="../widgets.js"></script><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/web/server.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="A web server"><meta property="og:description" content="One function from a request to a response. Run it, test it without a network, and build it as one file."><meta property="og:url" content="https://vyrn-lang.github.io/web/server.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/web/server.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A web server: webhello.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A web server"><meta name="twitter:description" content="One function from a request to a response. Run it, test it without a network, and build it as one file."><meta property="article:section" content="Web"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A web server","description":"One function from a request to a response. Run it, test it without a network, and build it as one file.","url":"https://vyrn-lang.github.io/web/server.html","image":"https://vyrn-lang.github.io/cards/web/server.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="One function from a request to a response. Run it, test it without a network, and build it as one file."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../guide.html" data-owns="/guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/guide.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../guide.html" aria-current="" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="true" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>Web</summary><ul><li data-key="#The page"><div role="group" aria-label="The page"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span>The page</span><ul><li data-key="/web/views.html"><a href="../web/views.html"><span>Views</span></a></li><li data-key="/web/pages.html"><a href="../web/pages.html"><span>Pages and routes</span></a></li><li data-key="/web/styling.html"><a href="../web/styling.html"><span>Styling and icons</span></a></li><li data-key="/web/translations.html"><a href="../web/translations.html"><span>Translations</span></a></li></ul></div></li><li data-key="#The server"><div role="group" aria-label="The server"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>The server</span><ul><li data-key="/web/server.html"><a href="../web/server.html" aria-current="page"><span>A web server</span></a></li><li data-key="/web/api.html"><a href="../web/api.html"><span>APIs</span></a></li><li data-key="/web/live.html"><a href="../web/live.html"><span>Live updates</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/web.html"><a href="../web.html">Web</a></li><li><span aria-current="page">Page 5 of 7</span></li></ol></nav><div class="docutils"><a class="btn" href="../web/server.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../web/server.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../web/server.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fweb%2Fserver.md%20%28the%20Vyrn%20documentation%20page%20%22A%20web%20server%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">A web server</h1><p class="lede">One function from a request to a response. Run it, test it without a network, and build it as one file.</p></section><section class="band" id="hello" data-key="hello"><h2>Hello</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/webhello.vyrn">site/guide/webhello.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A server is one function from a request to a response, so a test or `demo`</span>
+<span class="c">// can call it with no network.</span>
+<span class="k">import</span> { <span class="t">Request</span>, <span class="t">Response</span> } <span class="k">from</span> <span class="s">&quot;std/message&quot;</span>
+
+<span class="k">fn</span> <span class="f">handle</span>(req: <span class="t">Request</span>) -&gt; <span class="t">Response</span> {
+    <span class="k">if</span> req.path == <span class="s">&quot;/&quot;</span> {
+        <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">200</span>, <span class="s">&quot;text/plain&quot;</span>, <span class="s">&quot;hello&quot;</span>)
+    }
+    <span class="k">if</span> req.path.<span class="f">startsWith</span>(<span class="s">&quot;/greet/&quot;</span>) {
+        <span class="k">let</span> name = req.path.<span class="f">substring</span>(<span class="n">7</span>, req.path.byteLength)
+        <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">200</span>, <span class="s">&quot;text/plain&quot;</span>, <span class="s">&quot;hello, </span><span class="i">\{</span>name<span class="i">}</span><span class="s">&quot;</span>)
+    }
+    <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">404</span>, <span class="s">&quot;text/plain&quot;</span>, <span class="s">&quot;no page at </span><span class="i">\{</span>req.path<span class="i">}</span><span class="s">&quot;</span>)
+}
+
+<span class="k">fn</span> <span class="f">get</span>(path: <span class="t">String</span>) -&gt; <span class="t">String</span> {
+    <span class="k">let</span> r = <span class="f">handle</span>(<span class="t">Request</span> { method: <span class="s">&quot;GET&quot;</span>, path: path.<span class="f">copy</span>(), headers: [:], body: [] })
+    <span class="k">return</span> <span class="s">&quot;</span><span class="i">\{</span>r.status<span class="i">}</span><span class="s"> </span><span class="i">\{</span>r.<span class="f">bodyText</span>() ?? <span class="s">&quot;&quot;</span><span class="i">}</span><span class="s">&quot;</span>
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([<span class="f">get</span>(<span class="s">&quot;/&quot;</span>), <span class="f">get</span>(<span class="s">&quot;/greet/Ada&quot;</span>), <span class="f">get</span>(<span class="s">&quot;/nope&quot;</span>)], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="30" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A server is one function from a request to a response, so a test or `demo`
+// can call it with no network.
+import { Request, Response } from "std/message"
+
+fn handle(req: Request) -&gt; Response {
+    if req.path == "/" {
+        return Response.text(200, "text/plain", "hello")
+    }
+    if req.path.startsWith("/greet/") {
+        let name = req.path.substring(7, req.path.byteLength)
+        return Response.text(200, "text/plain", "hello, \{name}")
+    }
+    return Response.text(404, "text/plain", "no page at \{req.path}")
+}
+
+fn get(path: String) -&gt; String {
+    let r = handle(Request { method: "GET", path: path.copy(), headers: [:], body: [] })
+    return "\{r.status} \{r.bodyText() ?? ""}"
+}
+
+export fn demo() -&gt; String {
+    return String.join([get("/"), get("/greet/Ada"), get("/nope")], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">200 hello</span>
+<span class="ol">200 hello, Ada</span>
+<span class="ol">404 no page at /nope</span></div></div><p>A file with a <code>handle</code> function is a server. Start it:</p><pre class="code">vyrn serve site/guide/webhello.vyrn</pre><p>It listens on <code>http://localhost:8080</code>, and <code>--port 3000</code> changes that. <code>handle</code> is an ordinary function, so a test calls it with a <code>Request</code> and needs no network. <code>demo</code> above does that.</p></div></section><section class="band" id="request" data-key="request"><h2>The request</h2><div><ul><li><code>req.method</code> and <code>req.path</code> are text. The part after <code>?</code> belongs to the path.</li><li><code>req.headers["accept"]</code> reads a header. The names are in lower case.</li><li><code>req.body</code> is bytes, and <code>req.bodyText()</code> is <code>None</code> when they are not text.</li></ul></div></section><section class="band" id="response" data-key="response"><h2>The response</h2><div><p><code>Response.text(status, type, body)</code> answers with text and <code>Response.bytes</code> with anything else. <code>.with(name, value)</code> adds a header. A header value that would break the response, such as one with a line end in it, is refused.</p></div></section><section class="band" id="json" data-key="json"><h2>JSON in and out</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/webnotes.vyrn">site/guide/webnotes.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A small JSON API. The body&#39;s type carries its rules, so a bad body is</span>
+<span class="c">// answered with every problem in it.</span>
+<span class="k">import</span> { <span class="t">Request</span>, <span class="t">Response</span> } <span class="k">from</span> <span class="s">&quot;std/message&quot;</span>
+
+<span class="k">type</span> <span class="t">NewNote</span> = { text: <span class="t">String</span> <span class="k">where</span> value.byteLength &gt; <span class="n">0</span> &amp;&amp; value.byteLength &lt;= <span class="n">80</span> }
+
+<span class="k">type</span> <span class="t">Note</span> = { id: <span class="t">Int64</span>, text: <span class="t">String</span> }
+
+<span class="k">let</span> <span class="k">mut</span> notes: <span class="t">Array</span>&lt;<span class="t">Note</span>&gt; = []
+
+<span class="k">fn</span> <span class="f">add</span>(body: <span class="t">String</span>) -&gt; <span class="t">Response</span> {
+    <span class="k">return</span> <span class="k">match</span> fromJson&lt;<span class="t">NewNote</span>&gt;(body) {
+        <span class="t">Valid</span>(n) =&gt; <span class="f">stored</span>(n.text),
+        <span class="t">Invalid</span>(issues) =&gt; <span class="t">Response</span>.<span class="f">text</span>(<span class="n">422</span>, <span class="s">&quot;application/json&quot;</span>, <span class="f">toJson</span>(issues)),
+    }
+}
+
+<span class="k">fn</span> <span class="f">stored</span>(text: <span class="t">String</span>) -&gt; <span class="t">Response</span> {
+    <span class="k">let</span> note = <span class="t">Note</span> { id: notes.length + <span class="n">1</span>, text: text.<span class="f">copy</span>() }
+    <span class="k">let</span> body = <span class="f">toJson</span>(note)
+    notes.<span class="f">push</span>(note)
+    <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">201</span>, <span class="s">&quot;application/json&quot;</span>, body)
+}
+
+<span class="k">fn</span> <span class="f">handle</span>(req: <span class="t">Request</span>) -&gt; <span class="t">Response</span> {
+    <span class="k">if</span> req.path != <span class="s">&quot;/notes&quot;</span> {
+        <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">404</span>, <span class="s">&quot;text/plain&quot;</span>, <span class="s">&quot;no such page&quot;</span>)
+    }
+    <span class="k">if</span> req.method == <span class="s">&quot;POST&quot;</span> {
+        <span class="k">return</span> <span class="f">add</span>(req.<span class="f">bodyText</span>() ?? <span class="s">&quot;&quot;</span>)
+    }
+    <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">200</span>, <span class="s">&quot;application/json&quot;</span>, <span class="f">toJson</span>(notes))
+}
+
+<span class="k">fn</span> <span class="f">send</span>(method: <span class="t">String</span>, body: <span class="t">String</span>) -&gt; <span class="t">String</span> {
+    <span class="k">let</span> r = <span class="f">handle</span>(<span class="t">Request</span> { method: method.<span class="f">copy</span>(), path: <span class="s">&quot;/notes&quot;</span>, headers: [:], body: <span class="f">bytes</span>(body) })
+    <span class="k">return</span> <span class="s">&quot;</span><span class="i">\{</span>method<span class="i">}</span><span class="s"> </span><span class="i">\{</span>r.status<span class="i">}</span><span class="s"> </span><span class="i">\{</span>r.<span class="f">bodyText</span>() ?? <span class="s">&quot;&quot;</span><span class="i">}</span><span class="s">&quot;</span>
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([<span class="f">send</span>(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;{\&quot;text\&quot;:\&quot;buy milk\&quot;}&quot;</span>), <span class="f">send</span>(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;{\&quot;text\&quot;:\&quot;\&quot;}&quot;</span>), <span class="f">send</span>(<span class="s">&quot;GET&quot;</span>, <span class="s">&quot;&quot;</span>)], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="49" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A small JSON API. The body's type carries its rules, so a bad body is
+// answered with every problem in it.
+import { Request, Response } from "std/message"
+
+type NewNote = { text: String where value.byteLength &gt; 0 &amp;&amp; value.byteLength &lt;= 80 }
+
+type Note = { id: Int64, text: String }
+
+let mut notes: Array&lt;Note&gt; = []
+
+fn add(body: String) -&gt; Response {
+    return match fromJson&lt;NewNote&gt;(body) {
+        Valid(n) =&gt; stored(n.text),
+        Invalid(issues) =&gt; Response.text(422, "application/json", toJson(issues)),
+    }
+}
+
+fn stored(text: String) -&gt; Response {
+    let note = Note { id: notes.length + 1, text: text.copy() }
+    let body = toJson(note)
+    notes.push(note)
+    return Response.text(201, "application/json", body)
+}
+
+fn handle(req: Request) -&gt; Response {
+    if req.path != "/notes" {
+        return Response.text(404, "text/plain", "no such page")
+    }
+    if req.method == "POST" {
+        return add(req.bodyText() ?? "")
+    }
+    return Response.text(200, "application/json", toJson(notes))
+}
+
+fn send(method: String, body: String) -&gt; String {
+    let r = handle(Request { method: method.copy(), path: "/notes", headers: [:], body: bytes(body) })
+    return "\{method} \{r.status} \{r.bodyText() ?? ""}"
+}
+
+export fn demo() -&gt; String {
+    return String.join([send("POST", "{\"text\":\"buy milk\"}"), send("POST", "{\"text\":\"\"}"), send("GET", "")], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">POST 201 {&quot;id&quot;:3,&quot;text&quot;:&quot;buy milk&quot;}</span>
+<span class="ol">POST 422 [{&quot;key&quot;:&quot;validate&quot;,&quot;path&quot;:&quot;text&quot;,&quot;message&quot;:&quot;validation failed for `NewNote.text`&quot;}]</span>
+<span class="ol">GET 200 [{&quot;id&quot;:1,&quot;text&quot;:&quot;buy milk&quot;},{&quot;id&quot;:2,&quot;text&quot;:&quot;buy milk&quot;},{&quot;id&quot;:3,&quot;text&quot;:&quot;buy milk&quot;}]</span></div></div><p>The rules are in the type of the body, and <code>fromJson</code> checks every one. A bad request gets status 422 and a list of problems with the field each belongs to.</p><p><code>notes</code> is module state, which lives as long as the server. One instance answers every request, so it needs no lock.</p></div></section><section class="band" id="cookies" data-key="cookies"><h2>Cookies</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/websession.vyrn">site/guide/websession.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="c">// A cookie counts one visitor&#39;s visits.</span>
+<span class="k">import</span> { cookie, cookies } <span class="k">from</span> <span class="s">&quot;std/cookies&quot;</span>
+<span class="k">import</span> { <span class="t">Request</span>, <span class="t">Response</span> } <span class="k">from</span> <span class="s">&quot;std/message&quot;</span>
+
+<span class="k">fn</span> <span class="f">handle</span>(req: <span class="t">Request</span>) -&gt; <span class="t">Response</span> {
+    <span class="k">let</span> sent = <span class="f">cookies</span>(req)
+    <span class="k">let</span> seen = <span class="t">Int64</span>.<span class="f">parse</span>(sent[<span class="s">&quot;visits&quot;</span>] ?? <span class="s">&quot;0&quot;</span>) ?? <span class="n">0</span>
+    <span class="k">let</span> next = <span class="f">cookie</span>(<span class="s">&quot;visits&quot;</span>, <span class="s">&quot;</span><span class="i">\{</span>seen + <span class="n">1</span><span class="i">}</span><span class="s">&quot;</span>).<span class="f">lasting</span>(<span class="n">3600</span>)
+    <span class="k">return</span> <span class="t">Response</span>.<span class="f">text</span>(<span class="n">200</span>, <span class="s">&quot;text/plain&quot;</span>, <span class="s">&quot;visit </span><span class="i">\{</span>seen + <span class="n">1</span><span class="i">}</span><span class="s">&quot;</span>).<span class="f">with</span>(<span class="s">&quot;Set-Cookie&quot;</span>, next.<span class="f">line</span>())
+}
+
+<span class="k">export</span> <span class="k">fn</span> <span class="f">demo</span>() -&gt; <span class="t">String</span> {
+    <span class="k">let</span> first = <span class="f">handle</span>(<span class="t">Request</span> { method: <span class="s">&quot;GET&quot;</span>, path: <span class="s">&quot;/&quot;</span>, headers: [:], body: [] })
+    <span class="k">let</span> again = <span class="f">handle</span>(<span class="t">Request</span> { method: <span class="s">&quot;GET&quot;</span>, path: <span class="s">&quot;/&quot;</span>, headers: [<span class="s">&quot;cookie&quot;</span>: <span class="s">&quot;visits=1&quot;</span>], body: [] })
+    <span class="k">return</span> <span class="t">String</span>.<span class="f">join</span>([first.<span class="f">bodyText</span>() ?? <span class="s">&quot;&quot;</span>, first.<span class="f">header</span>(<span class="s">&quot;Set-Cookie&quot;</span>) ?? <span class="s">&quot;&quot;</span>, again.<span class="f">bodyText</span>() ?? <span class="s">&quot;&quot;</span>], <span class="s">&quot;\n&quot;</span>)
+}
+
+<span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">demo</span>())
+    <span class="k">return</span> <span class="n">0</span>
+}</code></pre><textarea data-play-src readonly="readonly" rows="23" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">// A cookie counts one visitor's visits.
+import { cookie, cookies } from "std/cookies"
+import { Request, Response } from "std/message"
+
+fn handle(req: Request) -&gt; Response {
+    let sent = cookies(req)
+    let seen = Int64.parse(sent["visits"] ?? "0") ?? 0
+    let next = cookie("visits", "\{seen + 1}").lasting(3600)
+    return Response.text(200, "text/plain", "visit \{seen + 1}").with("Set-Cookie", next.line())
+}
+
+export fn demo() -&gt; String {
+    let first = handle(Request { method: "GET", path: "/", headers: [:], body: [] })
+    let again = handle(Request { method: "GET", path: "/", headers: ["cookie": "visits=1"], body: [] })
+    return String.join([first.bodyText() ?? "", first.header("Set-Cookie") ?? "", again.bodyText() ?? ""], "\n")
+}
+
+import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    print(demo())
+    return 0
+}
+</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">visit 1</span>
+<span class="ol">visits=1; Path=/; Max-Age=3600; HttpOnly; Secure; SameSite=Lax</span>
+<span class="ol">visit 2</span></div></div><p><code>cookie</code> picks the safe settings: scripts cannot read it, and it is sent over HTTPS only. Change a field for anything else. The rest is in <a href="../docs/std/cookies.html">std/cookies</a>.</p></div></section><section class="band" id="waiting" data-key="waiting"><h2>Waiting</h2><div><p>A handler can wait for a timer or for another server with <code>await</code>, and other requests are answered meanwhile. Module state may change during the wait. <a href="../guide/tasks.html">Waiting and tasks</a> has the rules.</p><pre class="code">import { fetchText } from &quot;std/fetch&quot;
+
+fn handle(req: Request) -&gt; Response {
+    return match await fetchText(&quot;https://example.com/&quot;) {
+        Ok(page) =&gt; Response.text(200, &quot;text/html&quot;, page),
+        Err(_) =&gt; Response.text(502, &quot;text/plain&quot;, &quot;no answer&quot;),
+    }
+}</pre><p>If a handler traps, that request gets a 500 and the server runs on.</p></div></section><section class="band" id="ship" data-key="ship"><h2>Ship it</h2><div><p><code>vyrn build app.vyrn -o app</code> makes one native file, with nothing to install beside it. The server above is about 220 KB. Start it with the address it should listen on:</p><pre class="code">./app --port 8080 --host 0.0.0.0</pre><p>Without <code>--host</code> it answers this machine only. To start the server from your own <code>main</code>, call <code>await serve(handle, Listen { host: "0.0.0.0", port: 8080 })</code> from <a href="../docs/std/serve.html">std/serve</a>.</p><p>It speaks plain HTTP/1.1. Put a proxy such as Caddy or nginx in front for HTTPS.</p></div></section><nav aria-label="Pages" class="pager"><a rel="prev" href="../web/translations.html" data-key="prev"><span class="eyebrow">Previous</span> Translations</a><a rel="next" href="../web/api.html" data-key="next"><span class="eyebrow">Next</span> APIs</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#hello"><a href="#hello">Hello</a></li><li data-key="#request"><a href="#request">The request</a></li><li data-key="#response"><a href="#response">The response</a></li><li data-key="#json"><a href="#json">JSON in and out</a></li><li data-key="#cookies"><a href="#cookies">Cookies</a></li><li data-key="#waiting"><a href="#waiting">Waiting</a></li><li data-key="#ship"><a href="#ship">Ship it</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>

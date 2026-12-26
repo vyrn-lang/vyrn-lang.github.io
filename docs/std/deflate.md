@@ -1,0 +1,257 @@
+# std/deflate
+
+Compression: DEFLATE (RFC 1951) and its gzip form (RFC 1952), which browsers, archives and `gzip` read. `compressed` of std/compress answers a request with it.
+
+`gzip` and `gunzip` turn bytes into bytes. `deflate` and `inflate` do the same without the header and the checksum, as formats that hold compressed data need them.
+
+## Damaged
+
+`type`, at line 13.
+
+```vyrn
+type Damaged = {}
+```
+
+The bytes are no compressed data, or were changed or cut.
+
+## TooLarge
+
+`type`, at line 16.
+
+```vyrn
+type TooLarge = {}
+```
+
+The data holds more bytes than the caller takes.
+
+## InflateError
+
+`type`, at line 19.
+
+```vyrn
+type InflateError = Damaged | TooLarge
+```
+
+Why data did not decompress.
+
+## InflateError.reason
+
+`fn`, at line 23.
+
+```vyrn
+fn reason(self) -> String
+```
+
+This failure in words.
+
+## filled
+
+`fn`, at line 58.
+
+```vyrn
+fn filled(n: Int64, v: Int64) -> Array<Int64>
+```
+
+`n` times `v`.
+
+## lengthsOf
+
+`fn`, at line 103.
+
+```vyrn
+fn lengthsOf(counts: Array<Int64>, most: Int64) -> Array<Int64>
+```
+
+The lengths of a Huffman code of symbols that occur `counts` times, none longer than `most` bits.
+
+## BitWriter
+
+`type`, at line 182.
+
+```vyrn
+type BitWriter = { export out: Array<UInt8>, held: Int64, count: Int64 }
+```
+
+Bytes under way: the whole ones, and the bits that fill no byte yet.
+
+## BitWriter.after
+
+`fn`, at line 186.
+
+```vyrn
+fn after(out: consume Array<UInt8>) -> BitWriter
+```
+
+Writes on after the bytes `out`.
+
+## BitWriter.put
+
+`fn`, at line 191.
+
+```vyrn
+fn put(modify self, v: Int64, n: Int64)
+```
+
+Writes the lowest `n` bits of `v`, at most 55, the first one lowest.
+
+## BitWriter.flush
+
+`fn`, at line 202.
+
+```vyrn
+fn flush(modify self)
+```
+
+Fills the last byte with zero bits.
+
+## Matches
+
+`type`, at line 217.
+
+```vyrn
+type Matches = { heads: Array<Int64>, before: Array<Int64>, least: Int64, most: Int64, tries: Int64 }
+```
+
+Where the bytes seen so far started, for the search of matches: the last place of each hash of the first `least` bytes, and for each place in the window the one before it with its hash.
+
+## Matches.within
+
+`fn`, at line 222.
+
+```vyrn
+fn within(window: Int64, least: Int64, most: Int64, tries: Int64) -> Matches
+```
+
+Finds matches of `least` to `most` bytes that start at most `window` bytes back, a power of two. A search looks at `tries` places.
+
+## Matches.hashAt
+
+`fn`, at line 227.
+
+```vyrn
+fn hashAt(self, data: Array<UInt8>, i: Int64) -> Int64
+```
+
+## Matches.enter
+
+`fn`, at line 235.
+
+```vyrn
+fn enter(modify self, data: Array<UInt8>, i: Int64) -> Int64
+```
+
+Remembers the place `i`, and answers the one before it with its hash, or -1.
+
+## Matches.longest
+
+`fn`, at line 249.
+
+```vyrn
+fn longest(self, data: Array<UInt8>, i: Int64, from: Int64, than: Int64) -> Int64
+```
+
+The longest match for the bytes at `i` among the places from `from` back that is longer than `than`, as `length << 32 | distance`, or 0 for none.
+
+## deflate
+
+`fn`, at line 310.
+
+```vyrn
+fn deflate(data: Array<UInt8>) -> Array<UInt8>
+```
+
+Compresses `data` with no header.
+
+## BitReader
+
+`type`, at line 523.
+
+```vyrn
+type BitReader = { export at: Int64, held: Int64, count: Int64 }
+```
+
+Compressed bytes under way: the next one to take, and the bits taken and not read.
+
+## BitReader.from
+
+`fn`, at line 527.
+
+```vyrn
+fn from(at: Int64) -> BitReader
+```
+
+Reads from the byte `at` on.
+
+## BitReader.need
+
+`fn`, at line 532.
+
+```vyrn
+fn need(modify self, data: Array<UInt8>, n: Int64) -> Bool
+```
+
+Takes bytes until `n` bits are held: whether there were enough.
+
+## BitReader.take
+
+`fn`, at line 546.
+
+```vyrn
+fn take(modify self, data: Array<UInt8>, n: Int64) -> Int64
+```
+
+The next `n` bits as a number, at most 55, the first one lowest, or -1 at the end.
+
+## BitReader.align
+
+`fn`, at line 557.
+
+```vyrn
+fn align(modify self)
+```
+
+Leaves out the rest of a byte that was read in part.
+
+## inflate
+
+`fn`, at line 616.
+
+```vyrn
+fn inflate(data: Array<UInt8>, most: Int64) -> Result<Array<UInt8>, InflateError>
+```
+
+Decompresses `data`, which has no header, to at most `most` bytes. A few compressed bytes can hold a thousand times as many, so choose `most` for data from outside.
+
+## crc32
+
+`fn`, at line 778.
+
+```vyrn
+fn crc32(data: Array<UInt8>) -> UInt32
+```
+
+The CRC-32 of `data`, which gzip, zip and PNG carry as their checksum. It finds damage, not an attack.
+
+## gzip
+
+`fn`, at line 800.
+
+```vyrn
+fn gzip(data: Array<UInt8>) -> Array<UInt8>
+```
+
+Compresses `data` as `gzip` does, with no name and no time.
+
+## gunzip
+
+`fn`, at line 813.
+
+```vyrn
+fn gunzip(data: Array<UInt8>, most: Int64) -> Result<Array<UInt8>, InflateError>
+```
+
+Decompresses a gzip file to at most `most` bytes, its parts joined where it has several. See `inflate` for `most`.
+
+---
+
+From https://vyrn-lang.github.io/docs/std/deflate.html — generated by `site/export.vyrn` from the Vyrn repository.
