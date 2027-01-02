@@ -1,0 +1,257 @@
+# std/files
+
+Files and directories: read, write, append to, copy, rename and remove a
+file, and create, list and remove a directory.
+
+```vyrn
+import { NotFound, readFile } from "std/files"
+
+/// The settings, or `{}` if there is no file yet.
+fn settings() -> Result<String, String> {
+    let text = readFile("settings.json")
+    if let Err(NotFound(_)) = text {
+        return Ok("{}")
+    }
+    return match text {
+        Ok(t) => Ok(t),
+        Err(why) => Err("\{why}"),
+    }
+}
+```
+
+`std/runtime` serves every call over WASI. A generator may only read and
+list, through the loader's resolver and limited to the paths its caller
+passed, and each read is recorded as a cache input. Every result, the error
+half included, is the caller's.
+Nothing is at `path`.
+
+## NotFound
+
+`type`, at line 26.
+
+```vyrn
+type NotFound = { export path: String }
+```
+
+Nothing is at `path`.
+
+## Denied
+
+`type`, at line 29.
+
+```vyrn
+type Denied = { export path: String }
+```
+
+The program may not do this at `path`.
+
+## NotText
+
+`type`, at line 32.
+
+```vyrn
+type NotText = { export path: String }
+```
+
+The file at `path` is not UTF-8. `readFileBytes` reads it.
+
+## AcrossDevices
+
+`type`, at line 35.
+
+```vyrn
+type AcrossDevices = { export path: String }
+```
+
+`path` is on another device than the file to rename.
+
+## FileFault
+
+`type`, at line 39.
+
+```vyrn
+type FileFault = { export path: String, export act: String }
+```
+
+Anything else: the disk is full, a directory is where a file has to be, or a
+directory to remove is not empty. `act` is what failed, such as `read`.
+
+## FileError
+
+`type`, at line 43.
+
+```vyrn
+type FileError = NotFound | Denied | NotText | AcrossDevices | FileFault
+```
+
+Why a file or a directory could not be used. It prints as a sentence that
+names the path.
+
+## readFile
+
+`fn`, at line 111.
+
+```vyrn
+fn readFile(p: String) -> Result<String, FileError>
+```
+
+The text of the file at `p`. A path that holds a NUL names no file.
+
+## readFileBytes
+
+`fn`, at line 119.
+
+```vyrn
+fn readFileBytes(p: String) -> Result<Array<UInt8>, FileError>
+```
+
+The bytes of the file at `p`.
+
+## writeFile
+
+`fn`, at line 128.
+
+```vyrn
+fn writeFile<B: Bytes>(p: String, b: B) -> Result<Bool, FileError>
+```
+
+Creates or truncates the file at `p` and writes `b`, text or bytes.
+`Ok(true)` when every byte was written.
+
+## appendFile
+
+`fn`, at line 144.
+
+```vyrn
+fn appendFile<B: Bytes>(p: String, b: B) -> Result<Bool, FileError>
+```
+
+Writes `b`, text or bytes, at the end of the file at `p`, which is created if
+it is missing.
+
+## copyFile
+
+`fn`, at line 150.
+
+```vyrn
+fn copyFile(from: String, to: String) -> Result<Bool, FileError>
+```
+
+Creates or truncates the file `to` and writes the bytes of `from` to it.
+The whole file is held in memory between the two.
+
+## renameFile
+
+`fn`, at line 159.
+
+```vyrn
+fn renameFile(from: String, to: String) -> Result<Bool, FileError>
+```
+
+Renames the file `from` to `to`, replacing `to`. An error names `to`, or `from`
+if nothing is there.
+
+## fsyncFile
+
+`fn`, at line 167.
+
+```vyrn
+fn fsyncFile(p: String) -> Result<Bool, FileError>
+```
+
+Flushes the file at `p` to the disk.
+
+## removeFile
+
+`fn`, at line 173.
+
+```vyrn
+fn removeFile(p: String) -> Result<Bool, FileError>
+```
+
+Removes the file at `p`, or the symbolic link and not what it names.
+`Ok(false)` if nothing was there; a directory is an `Err`.
+
+## removeDir
+
+`fn`, at line 178.
+
+```vyrn
+fn removeDir(p: String) -> Result<Bool, FileError>
+```
+
+Removes the empty directory at `p`; `Ok(false)` if nothing was there.
+
+## createDir
+
+`fn`, at line 184.
+
+```vyrn
+fn createDir(p: String) -> Result<Bool, FileError>
+```
+
+Creates the directory `p` and every missing one above it; `Ok(false)` if
+it was there already.
+
+## FileInfo
+
+`type`, at line 211.
+
+```vyrn
+type FileInfo = {
+    export isDir: Bool,
+    export size: Int64,
+    export modifiedMs: Int64,
+}
+```
+
+What a path names: a directory or a file, its size in bytes, and when it was
+last written, in milliseconds since 1970 (`std/time`'s `fromMillis` takes
+them). A symbolic link is read as what it names.
+
+## fileInfo
+
+`fn`, at line 218.
+
+```vyrn
+fn fileInfo(p: String) -> Result<FileInfo, FileError>
+```
+
+What is at `p`.
+
+## exists
+
+`fn`, at line 231.
+
+```vyrn
+fn exists(p: String) -> Bool
+```
+
+Whether `p` names a file or a directory. The answer may be stale by the time
+it is used: to read a file that may be missing, match on `readFile`.
+
+## DirEntry
+
+`type`, at line 240.
+
+```vyrn
+type DirEntry = { export name: String, export isDir: Bool }
+```
+
+An entry of a directory: its name, without the path, and whether it is a
+directory itself.
+
+## listDir
+
+`fn`, at line 244.
+
+```vyrn
+fn listDir(p: String) -> Result<Array<DirEntry>, FileError>
+```
+
+What is directly under the directory `p`, by name, without `.` and `..`. A name
+that is not UTF-8 holds U+FFFD in place of each wrong byte, and then names no file.
+
+---
+
+From https://vyrn-lang.github.io/docs/std/files.html — generated by `site/export.vyrn` from the Vyrn repository.

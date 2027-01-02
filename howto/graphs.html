@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graphs and linked data — Vyrn docs</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")};(function(){var asked=false;function check(){var at=/assets\/[0-9a-f]+\//.exec(document.head.innerHTML);if(asked||!at)return;asked=true;fetch(location.href,{cache:"reload"}).then(function(r){return r.ok?r.text():""}).then(function(t){if(t&&t.indexOf(at[0])<0)location.reload()},function(){})}addEventListener("error",function(e){if(e.target!==window)check()},true);addEventListener("vyrn:missing",check)})()</script><link rel="stylesheet" href="../assets/844706ad7b60bc36/vyx.css"><link rel="stylesheet" href="../assets/844706ad7b60bc36/style.css"><script type="module" src="../assets/844706ad7b60bc36/vyrn-ui.js"></script><script type="module" src="../assets/844706ad7b60bc36/widgets.js"></script><link rel="icon" href="../assets/844706ad7b60bc36/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/howto/graphs.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="Graphs and linked data"><meta property="og:description" content="Find the shortest path through a graph or a maze, put tasks in order, and store values that refer to each other."><meta property="og:url" content="https://vyrn-lang.github.io/howto/graphs.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/howto/graphs.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Graphs and linked data: howpath.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Graphs and linked data"><meta name="twitter:description" content="Find the shortest path through a graph or a maze, put tasks in order, and store values that refer to each other."><meta property="article:section" content="How-to"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Graphs and linked data","description":"Find the shortest path through a graph or a maze, put tasks in order, and store values that refer to each other.","url":"https://vyrn-lang.github.io/howto/graphs.html","image":"https://vyrn-lang.github.io/cards/howto/graphs.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Find the shortest path through a graph or a maze, put tasks in order, and store values that refer to each other."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../language.html" data-owns="/language /guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/language.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../language.html" aria-current="" data-key="/language.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Language</a><a href="../guide.html" aria-current="" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="true" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>How-to</summary><ul><li data-key="#Text and data"><div role="group" aria-label="Text and data"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span>Text and data</span><ul><li data-key="/howto/text.html"><a href="../howto/text.html"><span>Fields, columns and slugs</span></a></li><li data-key="/howto/convert.html"><a href="../howto/convert.html"><span>Numbers, bytes and encodings</span></a></li><li data-key="/howto/lists.html"><a href="../howto/lists.html"><span>Sort and group records</span></a></li><li data-key="/howto/graphs.html"><a href="../howto/graphs.html" aria-current="page"><span>Graphs and linked data</span></a></li></ul></div></li><li data-key="#Files and network"><div role="group" aria-label="Files and network"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Files and network</span><ul><li data-key="/howto/directories.html"><a href="../howto/directories.html"><span>Walk a directory</span></a></li><li data-key="/howto/requests.html"><a href="../howto/requests.html"><span>Call another server</span></a></li><li data-key="/howto/passwords.html"><a href="../howto/passwords.html"><span>Passwords, ids and tokens</span></a></li><li data-key="/howto/run-programs.html"><a href="../howto/run-programs.html"><span>Run another program</span></a></li></ul></div></li><li data-key="#Projects"><div role="group" aria-label="Projects"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Projects</span><ul><li data-key="/howto/calculator.html"><a href="../howto/calculator.html"><span>A calculator</span></a></li><li data-key="/howto/todo.html"><a href="../howto/todo.html"><span>A to-do list for the terminal</span></a></li><li data-key="/howto/guestbook.html"><a href="../howto/guestbook.html"><span>A guest book on the web</span></a></li><li data-key="/howto/programs.html"><a href="../howto/programs.html"><span>Example programs</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/howto.html"><a href="../howto.html">How-to</a></li><li><span aria-current="page">Page 4 of 12</span></li></ol></nav><div class="docutils"><a class="btn" href="../howto/graphs.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../howto/graphs.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../howto/graphs.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fhowto%2Fgraphs.md%20%28the%20Vyrn%20documentation%20page%20%22Graphs%20and%20linked%20data%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">Graphs and linked data</h1><p class="lede">Find the shortest path through a graph or a maze, put tasks in order, and store values that refer to each other.</p></section><section class="band" id="shortest" data-key="shortest"><h2>The shortest path</h2><div><p>A <code>Graph</code> holds places and the links between them. A link leads both ways:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/howpath.vyrn">site/guide/howpath.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:14;--cols:68"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Graph</span> } <span class="k">from</span> <span class="s">&quot;std/graph&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> roads: <span class="t">Graph</span>&lt;<span class="t">String</span>&gt; = <span class="t">Graph</span>.<span class="f">new</span>()
+    roads.<span class="f">connect</span>(<span class="s">&quot;Kyiv&quot;</span>, <span class="s">&quot;Lviv&quot;</span>, <span class="n">540.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Kyiv&quot;</span>, <span class="s">&quot;Odesa&quot;</span>, <span class="n">475.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Lviv&quot;</span>, <span class="s">&quot;Krakow&quot;</span>, <span class="n">330.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Lviv&quot;</span>, <span class="s">&quot;Odesa&quot;</span>, <span class="n">795.0</span>)
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(path) = roads.<span class="f">shortestPath</span>(<span class="s">&quot;Odesa&quot;</span>, <span class="s">&quot;Krakow&quot;</span>) {
+        <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span><span class="t">String</span>.<span class="f">join</span>(path.places, <span class="s">&quot; &gt; &quot;</span>)<span class="i">}</span><span class="s">, </span><span class="i">\{</span>path.cost<span class="i">}</span><span class="s"> km&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:68"><i class="said" style="--at:4;--ch:19;--len:13"></i><i class="mark" data-n="1" style="--at:4;--ch:47"></i><i class="said" style="--at:5;--ch:4;--len:28"></i><i class="mark" data-n="2" style="--at:5;--ch:41"></i><i class="said" style="--at:9;--ch:24;--len:19"></i><i class="mark" data-n="3" style="--at:9;--ch:64"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Graph } from "std/graph"
+
+fn main() -&gt; Int64 {
+    let mut roads: Graph&lt;String&gt; = Graph.new()
+    roads.connect("Kyiv", "Lviv", 540.0)
+    roads.connect("Kyiv", "Odesa", 475.0)
+    roads.connect("Lviv", "Krakow", 330.0)
+    roads.connect("Lviv", "Odesa", 795.0)
+    if let Some(path) = roads.shortestPath("Odesa", "Krakow") {
+        print("\{String.join(path.places, " &gt; ")}, \{path.cost} km")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">Odesa &gt; Lviv &gt; Krakow, 1125.0 km</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 5: </span>A place can be of any type that a map takes as a key.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 6: </span>Adds a link and its cost, and each place that is new.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 10: </span>The path with the lowest sum of costs, or <code>None</code> if no links lead there.</span></li></ol><p>The cost of a link is 1.0 if the call leaves it out. The shortest path is then the one with the fewest links.</p><p><code><span class="w">roads.distances(&quot;Odesa&quot;)</span></code> is a map with the cost to each place that can be reached.</p><p><code><span class="w">roads.connectedGroups()</span></code> and <code><span class="w">roads.minimumSpanningTree()</span></code> answer questions about the whole graph.</p></div></section><section class="band" id="condition" data-key="condition"><h2>Search with a condition</h2><div><p><code>nearest</code> goes to the closest place that meets a condition.</p><p><code>filterLinks</code> and <code>filterPlaces</code> give a smaller graph, and every search works on it:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/hownearest.vyrn">site/guide/hownearest.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:22;--cols:74"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Set</span> } <span class="k">from</span> <span class="s">&quot;std/collections/set&quot;</span>
+<span class="k">import</span> { <span class="t">Graph</span> } <span class="k">from</span> <span class="s">&quot;std/graph&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> roads: <span class="t">Graph</span>&lt;<span class="t">String</span>&gt; = <span class="t">Graph</span>.<span class="f">new</span>()
+    roads.<span class="f">connect</span>(<span class="s">&quot;Kyiv&quot;</span>, <span class="s">&quot;Lviv&quot;</span>, <span class="n">540.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Kyiv&quot;</span>, <span class="s">&quot;Odesa&quot;</span>, <span class="n">475.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Lviv&quot;</span>, <span class="s">&quot;Krakow&quot;</span>, <span class="n">330.0</span>)
+    roads.<span class="f">connect</span>(<span class="s">&quot;Lviv&quot;</span>, <span class="s">&quot;Odesa&quot;</span>, <span class="n">795.0</span>)
+    <span class="k">let</span> ports: <span class="t">Set</span>&lt;<span class="t">String</span>&gt; = [<span class="s">&quot;Odesa&quot;</span>, <span class="s">&quot;Gdansk&quot;</span>]
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(path) = roads.<span class="f">nearest</span>(<span class="s">&quot;Krakow&quot;</span>, city -&gt; ports.<span class="f">has</span>(city)) {
+        <span class="f">print</span>(<span class="t">String</span>.<span class="f">join</span>(path.places, <span class="s">&quot; &gt; &quot;</span>))
+    }
+    <span class="k">let</span> short = roads.<span class="f">filterLinks</span>(road -&gt; road.cost &lt; <span class="n">600.0</span>)
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(path) = short.<span class="f">shortestPath</span>(<span class="s">&quot;Odesa&quot;</span>, <span class="s">&quot;Krakow&quot;</span>) {
+        <span class="f">print</span>(<span class="t">String</span>.<span class="f">join</span>(path.places, <span class="s">&quot; &gt; &quot;</span>))
+    }
+    <span class="k">let</span> around = roads.<span class="f">filterPlaces</span>(city -&gt; city != <span class="s">&quot;Lviv&quot;</span>)
+    <span class="f">print</span>(<span class="t">String</span>.<span class="f">join</span>(around.<span class="f">breadthFirst</span>(<span class="s">&quot;Odesa&quot;</span>), <span class="s">&quot; &gt; &quot;</span>))
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:74"><i class="said" style="--at:11;--ch:24;--len:14"></i><i class="mark" data-n="1" style="--at:11;--ch:75"></i><i class="said" style="--at:14;--ch:16;--len:18"></i><i class="mark" data-n="2" style="--at:14;--ch:61"></i><i class="said" style="--at:18;--ch:17;--len:19"></i><i class="mark" data-n="3" style="--at:18;--ch:60"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Set } from "std/collections/set"
+import { Graph } from "std/graph"
+
+fn main() -&gt; Int64 {
+    let mut roads: Graph&lt;String&gt; = Graph.new()
+    roads.connect("Kyiv", "Lviv", 540.0)
+    roads.connect("Kyiv", "Odesa", 475.0)
+    roads.connect("Lviv", "Krakow", 330.0)
+    roads.connect("Lviv", "Odesa", 795.0)
+    let ports: Set&lt;String&gt; = ["Odesa", "Gdansk"]
+    if let Some(path) = roads.nearest("Krakow", city -&gt; ports.has(city)) {
+        print(String.join(path.places, " &gt; "))
+    }
+    let short = roads.filterLinks(road -&gt; road.cost &lt; 600.0)
+    if let Some(path) = short.shortestPath("Odesa", "Krakow") {
+        print(String.join(path.places, " &gt; "))
+    }
+    let around = roads.filterPlaces(city -&gt; city != "Lviv")
+    print(String.join(around.breadthFirst("Odesa"), " &gt; "))
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">Krakow &gt; Lviv &gt; Odesa</span>
+<span class="ol">Odesa &gt; Kyiv &gt; Lviv &gt; Krakow</span>
+<span class="ol">Odesa &gt; Kyiv</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 12: </span>The path to the closest city that has a port.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 15: </span>A graph with the short roads only.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 19: </span>A graph without Lviv and its roads.</span></li></ol></div></section><section class="band" id="order" data-key="order"><h2>What comes first</h2><div><p>The links of a <code>DirectedGraph</code> lead one way. <code>acyclic</code> checks that no places lead to each other in a circle, and only such a graph has an order:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/howorder.vyrn">site/guide/howorder.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:21;--cols:77"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">DirectedGraph</span> } <span class="k">from</span> <span class="s">&quot;std/graph&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> tasks: <span class="t">DirectedGraph</span>&lt;<span class="t">String</span>&gt; = <span class="t">DirectedGraph</span>.<span class="f">new</span>()
+    tasks.<span class="f">connect</span>(<span class="s">&quot;plan&quot;</span>, <span class="s">&quot;walls&quot;</span>, <span class="n">2.0</span>)
+    tasks.<span class="f">connect</span>(<span class="s">&quot;walls&quot;</span>, <span class="s">&quot;roof&quot;</span>, <span class="n">5.0</span>)
+    tasks.<span class="f">connect</span>(<span class="s">&quot;plan&quot;</span>, <span class="s">&quot;garden&quot;</span>, <span class="n">2.0</span>)
+    tasks.<span class="f">connect</span>(<span class="s">&quot;garden&quot;</span>, <span class="s">&quot;move in&quot;</span>, <span class="n">1.0</span>)
+    tasks.<span class="f">connect</span>(<span class="s">&quot;roof&quot;</span>, <span class="s">&quot;move in&quot;</span>, <span class="n">3.0</span>)
+    <span class="k">match</span> tasks.<span class="f">acyclic</span>() {
+        <span class="t">Ok</span>(plan) =&gt; {
+            <span class="f">print</span>(<span class="t">String</span>.<span class="f">join</span>(plan.<span class="f">topologicalOrder</span>(), <span class="s">&quot;, &quot;</span>))
+            <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(path) = plan.<span class="f">longestPath</span>(<span class="s">&quot;plan&quot;</span>, <span class="s">&quot;move in&quot;</span>) {
+                <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>path.cost<span class="i">}</span><span class="s"> days: </span><span class="i">\{</span><span class="t">String</span>.<span class="f">join</span>(path.places, <span class="s">&quot;, &quot;</span>)<span class="i">}</span><span class="s">&quot;</span>)
+            }
+        },
+        <span class="t">Err</span>(circle) =&gt; <span class="f">print</span>(<span class="s">&quot;no order: </span><span class="i">\{</span>circle<span class="i">}</span><span class="s">&quot;</span>),
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:77"><i class="said" style="--at:5;--ch:4;--len:35"></i><i class="mark" data-n="1" style="--at:5;--ch:40"></i><i class="said" style="--at:10;--ch:10;--len:15"></i><i class="mark" data-n="2" style="--at:10;--ch:28"></i><i class="said" style="--at:12;--ch:30;--len:23"></i><i class="mark" data-n="3" style="--at:12;--ch:62"></i><i class="said" style="--at:13;--ch:32;--len:17"></i><i class="mark" data-n="4" style="--at:13;--ch:70"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { DirectedGraph } from "std/graph"
+
+fn main() -&gt; Int64 {
+    let mut tasks: DirectedGraph&lt;String&gt; = DirectedGraph.new()
+    tasks.connect("plan", "walls", 2.0)
+    tasks.connect("walls", "roof", 5.0)
+    tasks.connect("plan", "garden", 2.0)
+    tasks.connect("garden", "move in", 1.0)
+    tasks.connect("roof", "move in", 3.0)
+    match tasks.acyclic() {
+        Ok(plan) =&gt; {
+            print(String.join(plan.topologicalOrder(), ", "))
+            if let Some(path) = plan.longestPath("plan", "move in") {
+                print("\{path.cost} days: \{String.join(path.places, ", ")}")
+            }
+        },
+        Err(circle) =&gt; print("no order: \{circle}"),
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">plan, walls, garden, roof, move in</span>
+<span class="ol">10.0 days: plan, walls, roof, move in</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 6: </span>Walls come after the plan, which takes 2 days.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 11: </span>An <code>AcyclicGraph</code>, or one circle, such as <code>a <span class="w">-&gt;</span> b <span class="w">-&gt;</span> a</code>.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 13: </span>Each place before the places it leads to.</span></li><li><i class="mark" data-n="4"></i><span><span class="sr-only">Line 14: </span>The tasks that decide how long the whole work takes.</span></li></ol></div></section><section class="band" id="board" data-key="board"><h2>A board or a maze</h2><div><p><code>findPath</code> takes a function in place of a graph. It calls the function for each place it comes to:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/howboard.vyrn">site/guide/howboard.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:29;--cols:92"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Step</span>, findPath } <span class="k">from</span> <span class="s">&quot;std/graph&quot;</span>
+
+<span class="k">type</span> <span class="t">Spot</span> = { x: <span class="t">Int64</span>, y: <span class="t">Int64</span> }
+
+<span class="k">let</span> board = [
+    <span class="s">&quot;..#....&quot;</span>,
+    <span class="s">&quot;..#.##.&quot;</span>,
+    <span class="s">&quot;....#..&quot;</span>,
+]
+
+<span class="k">fn</span> <span class="f">steps</span>(at: <span class="t">Spot</span>) -&gt; <span class="t">Array</span>&lt;<span class="t">Step</span>&lt;<span class="t">Spot</span>&gt;&gt; {
+    <span class="k">let</span> <span class="k">mut</span> out: <span class="t">Array</span>&lt;<span class="t">Step</span>&lt;<span class="t">Spot</span>&gt;&gt; = []
+    <span class="k">for</span> (x, y) <span class="k">in</span> [(at.x + <span class="n">1</span>, at.y), (at.x - <span class="n">1</span>, at.y), (at.x, at.y + <span class="n">1</span>), (at.x, at.y - <span class="n">1</span>)] {
+        <span class="k">if</span> x &gt;= <span class="n">0</span> &amp;&amp; x &lt; <span class="n">7</span> &amp;&amp; y &gt;= <span class="n">0</span> &amp;&amp; y &lt; <span class="n">3</span> &amp;&amp; board[y][x] == <span class="n">&#39;.&#39;</span> {
+            out.<span class="f">push</span>(<span class="t">Step</span> { to: <span class="t">Spot</span> { x: x, y: y }, cost: <span class="n">1.0</span> })
+        }
+    }
+    <span class="k">return</span> out
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> goal = <span class="t">Spot</span> { x: <span class="n">6</span>, y: <span class="n">2</span> }
+    <span class="k">let</span> way = <span class="f">findPath</span>(<span class="t">Spot</span> { x: <span class="n">0</span>, y: <span class="n">0</span> }, steps, at -&gt; at == goal)
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(found) = way {
+        <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>found.cost<span class="i">}</span><span class="s"> steps&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:92"><i class="said" style="--at:3;--ch:0;--len:9"></i><i class="mark" data-n="1" style="--at:3;--ch:35"></i><i class="said" style="--at:11;--ch:0;--len:9"></i><i class="mark" data-n="2" style="--at:11;--ch:42"></i><i class="said" style="--at:23;--ch:51;--len:16"></i><i class="mark" data-n="3" style="--at:23;--ch:69"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Step, findPath } from "std/graph"
+
+type Spot = { x: Int64, y: Int64 }
+
+let board = [
+    "..#....",
+    "..#.##.",
+    "....#..",
+]
+
+fn steps(at: Spot) -&gt; Array&lt;Step&lt;Spot&gt;&gt; {
+    let mut out: Array&lt;Step&lt;Spot&gt;&gt; = []
+    for (x, y) in [(at.x + 1, at.y), (at.x - 1, at.y), (at.x, at.y + 1), (at.x, at.y - 1)] {
+        if x &gt;= 0 &amp;&amp; x &lt; 7 &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; 3 &amp;&amp; board[y][x] == '.' {
+            out.push(Step { to: Spot { x: x, y: y }, cost: 1.0 })
+        }
+    }
+    return out
+}
+
+fn main() -&gt; Int64 {
+    let goal = Spot { x: 6, y: 2 }
+    let way = findPath(Spot { x: 0, y: 0 }, steps, at -&gt; at == goal)
+    if let Some(found) = way {
+        print("\{found.cost} steps")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">12.0 steps</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 4: </span>The record is the place.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 12: </span>The free spots beside a spot, each with the cost to go there.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 24: </span>The search ends at the first place where this holds.</span></li></ol><p>A fourth argument guesses the cost that is left, here with <code>abs</code> of <code><span class="w">std/math</span></code>. The search then looks in the direction of the goal first:</p><pre class="code"><span class="f">findPath</span>(start, steps, at <span class="k">-&gt;</span> at == goal, at <span class="k">-&gt;</span> <span class="t">Float64</span>(<span class="f">abs</span>(goal.<span class="vd">x</span> - at.<span class="vd">x</span>) + <span class="f">abs</span>(goal.<span class="vd">y</span> - at.<span class="vd">y</span>)))</pre><p>The guess must not be above the true cost. Otherwise the path can be longer than the shortest one.</p></div></section><section class="band" id="slots" data-key="slots"><h2>Values that point at each other</h2><div><p>A value has one owner, and two records cannot contain each other. A <code>Slots</code> owns all records of a structure, and the records refer to each other by handle:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/howlinked.vyrn">site/guide/howlinked.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:22;--cols:70"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Slots</span>, <span class="t">Handle</span> } <span class="k">from</span> <span class="s">&quot;std/collections/slots&quot;</span>
+
+<span class="k">type</span> <span class="t">Job</span> = { name: <span class="t">String</span>, after: <span class="t">Option</span>&lt;<span class="t">Handle</span>&lt;<span class="t">Job</span>&gt;&gt; }
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> jobs: <span class="t">Slots</span>&lt;<span class="t">Job</span>&gt; = <span class="t">Slots</span>.<span class="f">new</span>()
+    <span class="k">let</span> fetch = jobs.<span class="f">insert</span>(<span class="t">Job</span> { name: <span class="s">&quot;fetch&quot;</span>, after: <span class="t">None</span> })
+    <span class="k">let</span> build = jobs.<span class="f">insert</span>(<span class="t">Job</span> { name: <span class="s">&quot;build&quot;</span>, after: <span class="t">Some</span>(fetch) })
+
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(job) = jobs.<span class="f">get</span>(build) {
+        <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(before) = job.after {
+            <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(first) = jobs.<span class="f">get</span>(before) {
+                <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>job.name<span class="i">}</span><span class="s"> waits for </span><span class="i">\{</span>first.name<span class="i">}</span><span class="s">&quot;</span>)
+            }
+        }
+    }
+
+    <span class="k">let</span> _ = jobs.<span class="f">remove</span>(fetch)
+    <span class="f">print</span>(<span class="s">&quot;fetch is there: </span><span class="i">\{</span>jobs.<span class="f">alive</span>(fetch)<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:70"><i class="said" style="--at:3;--ch:27;--len:26"></i><i class="mark" data-n="1" style="--at:3;--ch:56"></i><i class="said" style="--at:7;--ch:4;--len:24"></i><i class="mark" data-n="2" style="--at:7;--ch:64"></i><i class="said" style="--at:12;--ch:33;--len:16"></i><i class="mark" data-n="3" style="--at:12;--ch:52"></i><i class="said" style="--at:19;--ch:29;--len:17"></i><i class="mark" data-n="4" style="--at:19;--ch:50"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Slots, Handle } from "std/collections/slots"
+
+type Job = { name: String, after: Option&lt;Handle&lt;Job&gt;&gt; }
+
+fn main() -&gt; Int64 {
+    let mut jobs: Slots&lt;Job&gt; = Slots.new()
+    let fetch = jobs.insert(Job { name: "fetch", after: None })
+    let build = jobs.insert(Job { name: "build", after: Some(fetch) })
+
+    if let Some(job) = jobs.get(build) {
+        if let Some(before) = job.after {
+            if let Some(first) = jobs.get(before) {
+                print("\{job.name} waits for \{first.name}")
+            }
+        }
+    }
+
+    let _ = jobs.remove(fetch)
+    print("fetch is there: \{jobs.alive(fetch)}")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">build waits for fetch</span>
+<span class="ol">fetch is there: false</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 4: </span>A handle takes the place of the record.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 8: </span><code>insert</code> returns the handle.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 13: </span><code>get</code> looks a handle up.</span></li><li><i class="mark" data-n="4"></i><span><span class="sr-only">Line 20: </span>The handle of a removed record stays invalid, even if a new record uses its slot.</span></li></ol><p><a href="../play.html#open=github.com/vyrn-lang/vyrn/blob/main/examples/linkedlist.vyrn">linkedlist</a> and <a href="../play.html#open=github.com/vyrn-lang/vyrn/blob/main/examples/tree.vyrn">tree</a> build a list and a tree this way.</p></div></section><nav aria-label="Pages" class="pager"><a rel="prev" href="../howto/lists.html" data-key="prev"><span class="eyebrow">Previous</span> Sort and group records</a><a rel="next" href="../howto/directories.html" data-key="next"><span class="eyebrow">Next</span> Walk a directory</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#shortest"><a href="#shortest">The shortest path</a></li><li data-key="#condition"><a href="#condition">Search with a condition</a></li><li data-key="#order"><a href="#order">What comes first</a></li><li data-key="#board"><a href="#board">A board or a maze</a></li><li data-key="#slots"><a href="#slots">Values that point at each other</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>

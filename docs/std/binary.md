@@ -1,0 +1,265 @@
+# std/binary
+
+A reader and a writer for binary files and messages: each keeps its position, so a format is
+read and written in the order it is described.
+
+## Little
+
+`type`, at line 9.
+
+```vyrn
+type Little = {}
+```
+
+The lowest byte of a number comes first, as in most files: GLB, WAV, ZIP, BMP.
+
+## Big
+
+`type`, at line 12.
+
+```vyrn
+type Big = {}
+```
+
+The highest byte of a number comes first, as in PNG, JPEG and the network's own formats.
+
+## ByteOrder
+
+`type`, at line 15.
+
+```vyrn
+type ByteOrder = Little | Big
+```
+
+The order of the bytes of a number.
+
+## EndOfBytes
+
+`type`, at line 18.
+
+```vyrn
+type EndOfBytes = { export at: Int64, export wanted: Int64, export left: Int64 }
+```
+
+A read asked for more bytes than are left. `at` is where it began.
+
+## ByteReader
+
+`type`, at line 43.
+
+```vyrn
+type ByteReader = { export bytes: Array<UInt8>, export order: ByteOrder, at: Int64 }
+```
+
+Bytes and the position of the next one to read. The reader owns the bytes: `consume r.bytes`
+takes them back.
+
+```vyrn
+import { ByteReader, EndOfBytes, Little } from "std/binary"
+
+type Head = { version: UInt32, length: UInt32 }
+
+fn head(file: consume Array<UInt8>) -> Result<Head, EndOfBytes> {
+    let mut r = ByteReader.of(file, Little)
+    r.skip(4)?
+    return Ok(Head { version: r.read<UInt32>()?, length: r.read<UInt32>()? })
+}
+```
+
+`r.order = Big` changes the byte order of the reads that follow.
+
+## ByteWriter
+
+`type`, at line 60.
+
+```vyrn
+type ByteWriter = { export bytes: Array<UInt8>, export order: ByteOrder }
+```
+
+Bytes that grow at the end.
+
+```vyrn
+import { Big, ByteWriter } from "std/binary"
+
+fn chunk(name: Array<UInt8>, body: Array<UInt8>) -> Array<UInt8> {
+    let mut w = ByteWriter.of(Big)
+    w.write(UInt32(body.length))
+    w.writeBytes(name)
+    w.writeBytes(body)
+    return consume w.bytes
+}
+```
+
+A size that is known only at the end goes over its place with `writeUInt` of `std/bytes`.
+
+## Binary
+
+`protocol`, at line 85.
+
+```vyrn
+protocol Binary {
+    fn readFrom(r: modify ByteReader) -> Result<Self, EndOfBytes>
+
+    fn writeTo(self, w: modify ByteWriter)
+}
+```
+
+A type with one form in bytes: every integer, `Float32`, `Float64`, and a type of your own.
+
+```vyrn
+import { Binary, ByteReader, ByteWriter, EndOfBytes } from "std/binary"
+
+type Corner = { x: Float32, y: Float32 }
+
+impl Binary for Corner {
+    fn readFrom(r: modify ByteReader) -> Result<Corner, EndOfBytes> {
+        return Ok(Corner { x: r.read<Float32>()?, y: r.read<Float32>()? })
+    }
+
+    fn writeTo(self, w: modify ByteWriter) {
+        w.write(self.x)
+        w.write(self.y)
+    }
+}
+
+fn corners(r: modify ByteReader) -> Result<Array<Corner>, EndOfBytes> {
+    let n = r.read<UInt16>()?
+    return r.readMany<Corner>(Int64(n))
+}
+```
+
+## ByteReader.of
+
+`fn`, at line 147.
+
+```vyrn
+fn of(bytes: consume Array<UInt8>, order: ByteOrder) -> ByteReader
+```
+
+A reader at the first of `bytes`.
+
+## ByteReader.position
+
+`fn`, at line 152.
+
+```vyrn
+fn position(self) -> Int64
+```
+
+The position of the next byte, counted from the first.
+
+## ByteReader.left
+
+`fn`, at line 157.
+
+```vyrn
+fn left(self) -> Int64
+```
+
+How many bytes are left.
+
+## ByteReader.goTo
+
+`fn`, at line 162.
+
+```vyrn
+fn goTo(modify self, to: Int64) -> Result<Int64, EndOfBytes>
+```
+
+Goes to byte `to`, which may be the end, and returns the position it left.
+
+## ByteReader.skip
+
+`fn`, at line 172.
+
+```vyrn
+fn skip(modify self, n: Int64) -> Result<Int64, EndOfBytes>
+```
+
+Passes over `n` bytes and returns the position of the first of them.
+
+## ByteReader.read
+
+`fn`, at line 183.
+
+```vyrn
+fn read<T: Binary>(modify self) -> Result<T, EndOfBytes>
+```
+
+The next value, of the type written at the call: `r.read<UInt16>()`. If the bytes end
+inside it, the position stays at its first byte.
+
+## ByteReader.readMany
+
+`fn`, at line 194.
+
+```vyrn
+fn readMany<T: Binary>(modify self, n: Int64) -> Result<Array<T>, EndOfBytes>
+```
+
+The next `n` values, with nothing between them. If the bytes end inside them, the position
+stays at the first. An `n` below 0, as a damaged file may hold, is an error too.
+
+## ByteReader.readBytes
+
+`fn`, at line 211.
+
+```vyrn
+fn readBytes(modify self, n: Int64) -> Result<Array<UInt8>, EndOfBytes>
+```
+
+The next `n` bytes.
+
+## ByteWriter.of
+
+`fn`, at line 219.
+
+```vyrn
+fn of(order: ByteOrder) -> ByteWriter
+```
+
+A writer with no bytes yet.
+
+## ByteWriter.write
+
+`fn`, at line 224.
+
+```vyrn
+fn write<T: Binary>(modify self, x: T)
+```
+
+Adds the bytes of `x`.
+
+## ByteWriter.writeMany
+
+`fn`, at line 229.
+
+```vyrn
+fn writeMany<T: Binary>(modify self, xs: Array<T>)
+```
+
+Adds the bytes of each of `xs`, with nothing between them.
+
+## ByteWriter.writeBytes
+
+`fn`, at line 236.
+
+```vyrn
+fn writeBytes(modify self, b: Array<UInt8>)
+```
+
+Adds `b`.
+
+## ByteWriter.fillTo
+
+`fn`, at line 241.
+
+```vyrn
+fn fillTo(modify self, size: Int64 where value > 0, by: UInt8 = 0)
+```
+
+Adds bytes `by` until the length is a multiple of `size`.
+
+---
+
+From https://vyrn-lang.github.io/docs/std/binary.html — generated by `site/export.vyrn` from the Vyrn repository.

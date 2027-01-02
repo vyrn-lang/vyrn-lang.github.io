@@ -1,0 +1,328 @@
+# std/log
+
+Log lines with a name and a level: `logger("api").info("ready")` writes
+`[INFO] api: ready` to standard error. `setLogging` chooses the lowest
+level that is written and the sink it goes to. The build setting `lowest`
+leaves the calls below a level out of the program.
+
+## Trace
+
+`type`, at line 12.
+
+```vyrn
+type Trace = {}
+```
+
+The level of a detail only a debugging session needs.
+
+## Debug
+
+`type`, at line 15.
+
+```vyrn
+type Debug = {}
+```
+
+The level of what the program is doing.
+
+## Info
+
+`type`, at line 18.
+
+```vyrn
+type Info = {}
+```
+
+The level of an ordinary event.
+
+## Warn
+
+`type`, at line 21.
+
+```vyrn
+type Warn = {}
+```
+
+The level of something that may go wrong.
+
+## Error
+
+`type`, at line 24.
+
+```vyrn
+type Error = {}
+```
+
+The level of something that went wrong.
+
+## Level
+
+`type`, at line 27.
+
+```vyrn
+type Level = Trace | Debug | Info | Warn | Error
+```
+
+How much a line matters, from `Trace` up to `Error`.
+
+## LogText
+
+`type`, at line 40.
+
+```vyrn
+type LogText = { export value: String }
+```
+
+A text as it is, without quotes or escapes.
+
+## LogNumber
+
+`type`, at line 43.
+
+```vyrn
+type LogNumber = { export digits: String }
+```
+
+A finite number, in decimal.
+
+## LogFlag
+
+`type`, at line 46.
+
+```vyrn
+type LogFlag = { export value: Bool }
+```
+
+A `Bool`.
+
+## LogNone
+
+`type`, at line 49.
+
+```vyrn
+type LogNone = {}
+```
+
+A `None`.
+
+## LogData
+
+`type`, at line 52.
+
+```vyrn
+type LogData = LogText | LogNumber | LogFlag | LogNone
+```
+
+The value of a field, as a sink reads it.
+
+## LogValue
+
+`protocol`, at line 56.
+
+```vyrn
+protocol LogValue {
+    fn logValue(self) -> LogData
+}
+```
+
+A type whose values `with` takes: a number, a `Bool`, a `String`, an
+`Option` of one, and each type of yours that says what it is in a log.
+
+## LogField
+
+`type`, at line 116.
+
+```vyrn
+type LogField = {
+    export key: String,
+    export value: LogData,
+    /// ` key=value`, made once for all the lines that have it.
+    text: String,
+}
+```
+
+A name and a value that `with` adds to each line.
+
+## LogLine
+
+`type`, at line 124.
+
+```vyrn
+type LogLine = {
+    export level: Level,
+    /// The name its logger was made with.
+    export logger: String,
+    export message: String,
+    /// What `with` added, in order.
+    export fields: Array<LogField>,
+}
+```
+
+One line of the log.
+
+## LogLine.text
+
+`fn`, at line 138.
+
+```vyrn
+fn text(self) -> String
+```
+
+The line as `Stderr` writes it: `[INFO] api: signed in user=42`. A field's
+name or text that is empty or holds a space, a quote, `=` or a control
+character stands in quotes, and a line break in the message is written
+`\n`, so no text adds a line of its own.
+
+## LogSink
+
+`protocol`, at line 158.
+
+```vyrn
+protocol LogSink {
+    fn write(self, line: LogLine)
+}
+```
+
+Where log lines go. `write` gets each line that is not below the lowest
+level. It must not log a line itself, because that line comes back to it, and
+it cannot call `setLogging`, which replaces the sink that is writing: a program
+with such a `write` is refused.
+
+## Stderr
+
+`type`, at line 163.
+
+```vyrn
+type Stderr = {}
+```
+
+Standard error, the default.
+
+## Stdout
+
+`type`, at line 172.
+
+```vyrn
+type Stdout = {}
+```
+
+Standard output.
+
+## LogFile
+
+`type`, at line 182.
+
+```vyrn
+type LogFile = { export path: String }
+```
+
+The end of a file, which the first line creates. A line that cannot be
+written there goes to standard error with the reason.
+
+## Logging
+
+`type`, at line 193.
+
+```vyrn
+type Logging = { export lowest: Level, export sink: any LogSink }
+```
+
+What `setLogging` sets.
+
+## setLogging
+
+`fn`, at line 210.
+
+```vyrn
+fn setLogging(level: Level, to: consume any LogSink) -> Logging
+```
+
+Writes the lines of `level` and above to `to`, for every module of the
+program, and returns what was set before. The last call wins, so the
+program makes it and a library does not.
+
+## Logger
+
+`type`, at line 218.
+
+```vyrn
+type Logger = { name: String, fields: Array<LogField> }
+```
+
+A named source of log lines, and the fields each of them has.
+
+## logger
+
+`fn`, at line 221.
+
+```vyrn
+fn logger(name: consume String) -> Logger
+```
+
+The source of log lines `name` names.
+
+## Logger.trace
+
+`fn`, at line 227.
+
+```vyrn
+fn trace(self, m: String)
+```
+
+Writes `m` at the trace level.
+
+## Logger.debug
+
+`fn`, at line 234.
+
+```vyrn
+fn debug(self, m: String)
+```
+
+Writes `m` at the debug level.
+
+## Logger.info
+
+`fn`, at line 241.
+
+```vyrn
+fn info(self, m: String)
+```
+
+Writes `m` at the info level.
+
+## Logger.warn
+
+`fn`, at line 248.
+
+```vyrn
+fn warn(self, m: String)
+```
+
+Writes `m` at the warn level.
+
+## Logger.error
+
+`fn`, at line 255.
+
+```vyrn
+fn error(self, m: String)
+```
+
+Writes `m` at the error level.
+
+## Logger.with
+
+`fn`, at line 264.
+
+```vyrn
+fn with<V: LogValue>(self, key: consume String, value: V) -> Logger
+```
+
+This logger with one more field on each line:
+`log.with("user", 42).info("signed in")` writes
+`[INFO] api: signed in user=42`.
+
+---
+
+From https://vyrn-lang.github.io/docs/std/log.html — generated by `site/export.vyrn` from the Vyrn repository.

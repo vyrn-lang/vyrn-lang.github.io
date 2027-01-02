@@ -1,0 +1,142 @@
+/* std/components/Calendar.vyx */
+@media (scripting: none) {
+.dates[data-v-1f4f5e8a] { display: none; }
+}
+/* std/components/Carousel.vyx */
+.slides[data-v-495c3ea4] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.slides[data-v-495c3ea4] > * { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; }
+.steps[data-v-495c3ea4] button:dir(rtl) { scale: -1 1; }
+@media (scripting: none) {
+.steps[data-v-495c3ea4] { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+.slides[data-v-495c3ea4] { scroll-behavior: smooth; }
+}
+/* std/components/CheckRows.vyx */
+.group[data-v-36634a22] { display: flex; align-items: start; }
+.group > details[data-v-36634a22] { flex: 1; min-width: 0; }
+@media (scripting: none) {
+.all[data-v-36634a22] { display: none; }
+}
+/* std/components/CommandPalette.vyx */
+.list[data-v-79deae8d] { max-height: 60vh; overflow-y: auto; }
+@media (scripting: none) {
+.search[data-v-79deae8d] { display: none; }
+}
+/* std/components/ContextMenu.vyx */
+.menu[data-v-827f0d29] { inset: auto; margin: 0; }
+/* std/components/CopyButton.vyx */
+@media (scripting: none) {
+.copy[data-v-5c888dae] { display: none }
+}
+/* std/components/HoverCard.vyx */
+.holder[data-v-7fa334f3] { display: inline-block; anchor-name: --card; anchor-scope: --card; }
+.card[data-v-7fa334f3] {
+    display: block;
+    position: absolute;
+    position-anchor: --card;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    z-index: 1;
+    width: max-content;
+    max-width: min(20rem, 100vw);
+    visibility: hidden;
+    transition: visibility 0s 0.2s;
+}
+.holder:is(:hover, :focus-within) > .card[data-v-7fa334f3]:not([data-state="closed"]) { visibility: visible; }
+.card[data-state="closed"][data-v-7fa334f3] { transition: none; }
+/* std/components/Menu.vyx */
+.menu[data-v-2384ff61] {
+    inset: auto;
+    margin: 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+/* std/components/Menubar.vyx */
+.bar[data-v-2ec131fa] { display: flex; flex-wrap: wrap; }
+.bar[data-v-2ec131fa] > div > [role="menu"] {
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+/* std/components/NavMenuPanel.vyx */
+.panel[data-v-8b79da63] {
+    inset: auto;
+    margin: 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+/* std/components/Picker.vyx */
+.panel[data-v-df97e685] {
+    inset: auto;
+    margin: 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+.list[data-v-df97e685] { max-height: 16rem; overflow-y: auto; }
+@media (scripting: none) {
+.opener[data-v-df97e685], .search[data-v-df97e685] { display: none; }
+.panel[data-v-df97e685] { display: block; position: static; }
+.list[data-v-df97e685] { max-height: none; }
+}
+/* std/components/Splitter.vyx */
+.sides[data-v-f7f8d602] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, var(--at)) auto minmax(0, 1fr); }
+.sides[data-stacked="true"][data-v-f7f8d602] { grid-template: minmax(0, var(--at)) auto minmax(0, 1fr) / minmax(0, 1fr); }
+.sides[data-share="1/4"][data-v-f7f8d602] { --at: 25%; }
+.sides[data-share="1/3"][data-v-f7f8d602] { --at: 33%; }
+.sides[data-share="1/2"][data-v-f7f8d602] { --at: 50%; }
+.sides[data-share="2/3"][data-v-f7f8d602] { --at: 67%; }
+.sides[data-share="3/4"][data-v-f7f8d602] { --at: 75%; }
+.pane[data-v-f7f8d602] { min-width: 0; min-height: 0; overflow: auto; }
+.bar[data-v-f7f8d602] { position: relative; width: 0.5rem; cursor: col-resize; touch-action: none; }
+.sides[data-stacked="true"] > .bar[data-v-f7f8d602] { width: auto; height: 0.5rem; cursor: row-resize; }
+.bar[data-v-f7f8d602]::after { content: ""; position: absolute; z-index: 1; inset: 0 -0.5rem; }
+.sides[data-stacked="true"] > .bar[data-v-f7f8d602]::after { inset: -0.5rem 0; }
+@media (scripting: none) {
+.bar[data-v-f7f8d602] { pointer-events: none; }
+}
+/* std/components/Submenu.vyx */
+.submenu[data-v-93a1021e] {
+    inset: auto;
+    margin: 0;
+    position-area: inline-end span-block-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block, block-end span-inline-end;
+}
+/* std/components/TabPane.vyx */
+.pane[data-v-574f63c7]:not([data-state], :target, :has(:target)):is(.pane ~ .pane, :has(~ .pane:target, ~ .pane :target)), .pane[data-state="inactive"][data-v-574f63c7] { display: none }
+/* std/components/TagsInput.vyx */
+.all[data-v-1235ff54] { display: none; }
+.box[data-v-1235ff54] { display: flex; flex-wrap: wrap; }
+@media (scripting: none) {
+.all[data-v-1235ff54] { display: revert; }
+.box[data-v-1235ff54] { display: none; }
+}
+/* std/components/ThemeButton.vyx */
+.name[data-v-3d88be39] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cycle:not(:has(.choice[data-state])) .choice ~ .choice[data-v-3d88be39], .choice[data-state="inactive"][data-v-3d88be39] { display: none }
+@media (scripting: none) {
+.cycle[data-v-3d88be39] { display: none }
+}
+/* std/components/TipButton.vyx */
+.holder[data-v-73458fe4] { display: inline-block; anchor-name: --tip; anchor-scope: --tip; }
+.tip[data-v-73458fe4] {
+    position: absolute;
+    position-anchor: --tip;
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+    z-index: 1;
+    width: max-content;
+    max-width: min(16rem, 100vw);
+    visibility: hidden;
+}
+.holder:is(:hover, :focus-within) > .tip[data-v-73458fe4]:not([data-state="closed"]) { visibility: visible; }
+/* std/components/Toast.vyx */
+@media (scripting: none) {
+.close[data-v-f974c23e] { display: none; }
+}
+/* std/components/Toasts.vyx */
+.toasts[data-v-1fafc9ea] {
+    position: fixed;
+    inset: auto 0 0 auto;
+    margin: 0;
+}
+.toasts[data-v-1fafc9ea]:has(> :not([hidden])) { display: grid; }

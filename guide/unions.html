@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unions and match — the Vyrn guide</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")};(function(){var asked=false;function check(){var at=/assets\/[0-9a-f]+\//.exec(document.head.innerHTML);if(asked||!at)return;asked=true;fetch(location.href,{cache:"reload"}).then(function(r){return r.ok?r.text():""}).then(function(t){if(t&&t.indexOf(at[0])<0)location.reload()},function(){})}addEventListener("error",function(e){if(e.target!==window)check()},true);addEventListener("vyrn:missing",check)})()</script><link rel="stylesheet" href="../assets/844706ad7b60bc36/vyx.css"><link rel="stylesheet" href="../assets/844706ad7b60bc36/style.css"><script type="module" src="../assets/844706ad7b60bc36/vyrn-ui.js"></script><script type="module" src="../assets/844706ad7b60bc36/widgets.js"></script><link rel="icon" href="../assets/844706ad7b60bc36/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/guide/unions.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="Unions and match"><meta property="og:description" content="A type with several cases, match to handle them, and a compile error for a case without an arm."><meta property="og:url" content="https://vyrn-lang.github.io/guide/unions.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/guide/unions.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Unions and match: unions.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Unions and match"><meta name="twitter:description" content="A type with several cases, match to handle them, and a compile error for a case without an arm."><meta property="article:section" content="Docs"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Unions and match","description":"A type with several cases, match to handle them, and a compile error for a case without an arm.","url":"https://vyrn-lang.github.io/guide/unions.html","image":"https://vyrn-lang.github.io/cards/guide/unions.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A type with several cases, match to handle them, and a compile error for a case without an arm."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../language.html" data-owns="/language /guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/language.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../language.html" aria-current="" data-key="/language.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Language</a><a href="../guide.html" aria-current="true" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>The guide</summary><ul><li data-key="#First steps"><div role="group" aria-label="First steps"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>First steps</span><ul><li data-key="/guide/getting-started.html"><a href="../guide/getting-started.html"><span>Getting started</span></a></li><li data-key="/guide/coming-from.html"><a href="../guide/coming-from.html"><span>Coming from another language</span></a></li><li data-key="/guide/values.html"><a href="../guide/values.html"><span>Values and types</span></a></li><li data-key="/guide/control.html"><a href="../guide/control.html"><span>Conditions and loops</span></a></li><li data-key="/guide/records.html"><a href="../guide/records.html"><span>Records and methods</span></a></li><li data-key="/guide/unions.html"><a href="../guide/unions.html" aria-current="page"><span>Unions and match</span></a></li></ul></div></li><li data-key="#The memory model"><div role="group" aria-label="The memory model"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>The memory model</span><ul><li data-key="/guide/ownership.html"><a href="../guide/ownership.html"><span>Ownership</span></a></li><li data-key="/guide/copies.html"><a href="../guide/copies.html"><span>Copies, moves and storage</span></a></li><li data-key="/guide/collections.html"><a href="../guide/collections.html"><span>Arrays and maps</span></a></li><li data-key="/guide/streams.html"><a href="../guide/streams.html"><span>Streams</span></a></li></ul></div></li><li data-key="#Abstractions"><div role="group" aria-label="Abstractions"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Abstractions</span><ul><li data-key="/guide/protocols.html"><a href="../guide/protocols.html"><span>Protocols</span></a></li><li data-key="/guide/operators.html"><a href="../guide/operators.html"><span>Operators on your types</span></a></li><li data-key="/guide/where.html"><a href="../guide/where.html"><span>Conditions with where</span></a></li><li data-key="/guide/generics.html"><a href="../guide/generics.html"><span>Generics</span></a></li><li data-key="/guide/containers.html"><a href="../guide/containers.html"><span>Containers of your own</span></a></li><li data-key="/guide/literals.html"><a href="../guide/literals.html"><span>Literals for your types</span></a></li><li data-key="/guide/functions.html"><a href="../guide/functions.html"><span>Function values and closures</span></a></li><li data-key="/guide/modules.html"><a href="../guide/modules.html"><span>Modules and imports</span></a></li></ul></div></li><li data-key="#Programs"><div role="group" aria-label="Programs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Programs</span><ul><li data-key="/guide/errors.html"><a href="../guide/errors.html"><span>Errors</span></a></li><li data-key="/guide/json.html"><a href="../guide/json.html"><span>JSON and validation</span></a></li><li data-key="/guide/files.html"><a href="../guide/files.html"><span>Files</span></a></li><li data-key="/guide/cli.html"><a href="../guide/cli.html"><span>Command-line programs</span></a></li><li data-key="/guide/patterns.html"><a href="../guide/patterns.html"><span>Regular expressions</span></a></li><li data-key="/guide/logging.html"><a href="../guide/logging.html"><span>Logging</span></a></li><li data-key="/guide/tasks.html"><a href="../guide/tasks.html"><span>Waiting and tasks</span></a></li><li data-key="/guide/clock.html"><a href="../guide/clock.html"><span>Time, random numbers and settings</span></a></li><li data-key="/guide/generators.html"><a href="../guide/generators.html"><span>Generators and annotations</span></a></li><li data-key="/guide/languages.html"><a href="../guide/languages.html"><span>Your own languages</span></a></li><li data-key="/guide/grammars.html"><a href="../guide/grammars.html"><span>Larger languages</span></a></li></ul></div></li><li data-key="#Other systems"><div role="group" aria-label="Other systems"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Other systems</span><ul><li data-key="/guide/databases.html"><a href="../guide/databases.html"><span>Databases</span></a></li><li data-key="/guide/stores.html"><a href="../guide/stores.html"><span>Redis and S3</span></a></li><li data-key="/guide/sockets.html"><a href="../guide/sockets.html"><span>Sockets</span></a></li><li data-key="/guide/windows.html"><a href="../guide/windows.html"><span>Windows and drawing</span></a></li><li data-key="/guide/desktop-apps.html"><a href="../guide/desktop-apps.html"><span>Desktop apps</span></a></li><li data-key="/guide/three-dimensions.html"><a href="../guide/three-dimensions.html"><span>Draw in 3D</span></a></li><li data-key="/guide/c-libraries.html"><a href="../guide/c-libraries.html"><span>C libraries</span></a></li><li data-key="/guide/rust-crates.html"><a href="../guide/rust-crates.html"><span>Rust crates</span></a></li><li data-key="/guide/webassembly.html"><a href="../guide/webassembly.html"><span>WebAssembly</span></a></li></ul></div></li><li data-key="#Speed"><div role="group" aria-label="Speed"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M16 8v8l4 4"/></g></svg></span>Speed</span><ul><li data-key="/guide/profiling.html"><a href="../guide/profiling.html"><span>Find what is slow</span></a></li><li data-key="/guide/threads.html"><a href="../guide/threads.html"><span>Work on every CPU</span></a></li><li data-key="/guide/gpu.html"><a href="../guide/gpu.html"><span>Run it on the GPU</span></a></li><li data-key="/guide/simd.html"><a href="../guide/simd.html"><span>Many numbers at once</span></a></li></ul></div></li><li data-key="#Proofs"><div role="group" aria-label="Proofs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>Proofs</span><ul><li data-key="/guide/rules.html"><a href="../guide/rules.html"><span>Rules the compiler proves</span></a></li><li data-key="/guide/invariants.html"><a href="../guide/invariants.html"><span>Helping the prover</span></a></li><li data-key="/guide/theorems.html"><a href="../guide/theorems.html"><span>A first theorem</span></a></li><li data-key="/guide/induction.html"><a href="../guide/induction.html"><span>Induction and cases</span></a></li><li data-key="/guide/laws.html"><a href="../guide/laws.html"><span>Laws</span></a></li><li data-key="/guide/proved.html"><a href="../guide/proved.html"><span>A proved module</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/guide.html"><a href="../guide.html">Guide</a></li><li><span aria-current="page">Chapter 6 of 48</span></li></ol></nav><div class="docutils"><a class="btn" href="../guide/unions.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../guide/unions.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../guide/unions.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fguide%2Funions.md%20%28the%20Vyrn%20documentation%20page%20%22Unions%20and%20match%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">Unions and match</h1><p class="lede">A type with several cases, <code>match</code> to handle them, and a compile error for a case without an arm.</p></section><section class="band" id="unions" data-key="unions"><h2>Unions</h2><div><p>A union is a value of one of several types:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/unions.vyrn">site/guide/unions.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:25;--cols:61"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Circle</span> = { radius: <span class="t">Int64</span> }
+
+<span class="k">type</span> <span class="t">Rect</span> = { width: <span class="t">Int64</span>, height: <span class="t">Int64</span> }
+
+<span class="k">type</span> <span class="t">Point</span> = {}
+
+<span class="k">type</span> <span class="t">Shape</span> = <span class="t">Circle</span> | <span class="t">Rect</span> | <span class="t">Point</span>
+
+<span class="k">fn</span> <span class="f">describe</span>(s: <span class="t">Shape</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> s {
+        <span class="t">Circle</span>(r) =&gt; <span class="s">&quot;circle of radius </span><span class="i">\{</span>r<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="t">Rect</span>(w, h) =&gt; <span class="s">&quot;rect </span><span class="i">\{</span>w<span class="i">}</span><span class="s"> by </span><span class="i">\{</span>h<span class="i">}</span><span class="s">&quot;</span>,
+        <span class="t">Point</span> =&gt; <span class="s">&quot;a point&quot;</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> shapes: <span class="t">Array</span>&lt;<span class="t">Shape</span>&gt; = [<span class="t">Circle</span>(<span class="n">2</span>), <span class="t">Rect</span>(<span class="n">3</span>, <span class="n">4</span>), <span class="t">Point</span>]
+    <span class="k">for</span> s <span class="k">in</span> shapes {
+        <span class="f">print</span>(<span class="f">describe</span>(s))
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:61"><i class="said" style="--at:2;--ch:0;--len:11"></i><i class="mark" data-n="1" style="--at:2;--ch:32"></i><i class="said" style="--at:8;--ch:0;--len:10"></i><i class="mark" data-n="2" style="--at:8;--ch:35"></i><i class="said" style="--at:12;--ch:8;--len:9"></i><i class="mark" data-n="3" style="--at:12;--ch:46"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Circle = { radius: Int64 }
+
+type Rect = { width: Int64, height: Int64 }
+
+type Point = {}
+
+type Shape = Circle | Rect | Point
+
+fn describe(s: Shape) -&gt; String {
+    return match s {
+        Circle(r) =&gt; "circle of radius \{r}",
+        Rect(w, h) =&gt; "rect \{w} by \{h}",
+        Point =&gt; "a point",
+    }
+}
+
+fn main() -&gt; Int64 {
+    let shapes: Array&lt;Shape&gt; = [Circle(2), Rect(3, 4), Point]
+    for s in shapes {
+        print(describe(s))
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">circle of radius 2</span>
+<span class="ol">rect 3 by 4</span>
+<span class="ol">a point</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 3: </span>An ordinary record type.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 9: </span>A value of any one of the three. The case is stored with it, and a field such as <code>kind</code> is not needed.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 13: </span>Names the case and binds its fields in order. <code>_</code> stands for a field you do not use.</span></li></ol></div></section><section class="band" id="missing" data-key="missing"><h2>A missing case does not compile</h2><div><p>When a case is added to a union, each <code>match</code> without an arm for it is a compile error:</p><pre class="code"><span class="c">$ </span><span class="f">vyrn</span> check site/refused/missingarm.vyrn
+site/refused/missingarm.vyrn:10:12: `<span class="k">match</span>` is missing variant `<span class="t">Voucher</span>`</pre><p>An arm <code>_</code> for &quot;all other cases&quot; of a union is refused, because it would hide this error.</p></div></section><section class="band" id="match" data-key="match"><h2>match gives a value</h2><div><p><code>match</code> is an expression, and its value can be stored:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/matching.vyrn">site/guide/matching.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:21;--cols:55"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Info</span> = {}
+
+<span class="k">type</span> <span class="t">Warn</span> = { text: <span class="t">String</span> }
+
+<span class="k">type</span> <span class="t">Level</span> = <span class="t">Info</span> | <span class="t">Warn</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> level: <span class="t">Level</span> = <span class="t">Warn</span>(<span class="s">&quot;disk is filling&quot;</span>)
+    <span class="k">let</span> line = <span class="k">match</span> level {
+        <span class="t">Info</span> =&gt; <span class="s">&quot;nothing to say&quot;</span>,
+        <span class="t">Warn</span>(text) =&gt; <span class="s">&quot;warning: </span><span class="i">\{</span>text<span class="i">}</span><span class="s">&quot;</span>,
+    }
+    <span class="f">print</span>(line)
+
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(at) = <span class="s">&quot;hello, world&quot;</span>.<span class="f">indexOf</span>(<span class="s">&quot;world&quot;</span>) {
+        <span class="f">print</span>(<span class="s">&quot;found at byte </span><span class="i">\{</span>at<span class="i">}</span><span class="s">&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:55"><i class="said" style="--at:10;--ch:4;--len:16"></i><i class="mark" data-n="1" style="--at:10;--ch:29"></i><i class="said" style="--at:16;--ch:4;--len:15"></i><i class="mark" data-n="2" style="--at:16;--ch:56"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Info = {}
+
+type Warn = { text: String }
+
+type Level = Info | Warn
+
+fn main() -&gt; Int64 {
+    let level: Level = Warn("disk is filling")
+    let line = match level {
+        Info =&gt; "nothing to say",
+        Warn(text) =&gt; "warning: \{text}",
+    }
+    print(line)
+
+    if let Some(at) = "hello, world".indexOf("world") {
+        print("found at byte \{at}")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">warning: disk is filling</span>
+<span class="ol">found at byte 7</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 11: </span>Each arm produces a value of the same type.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 17: </span>Handles one case and skips the others.</span></li></ol></div></section><section class="band" id="patterns" data-key="patterns"><h2>Patterns</h2><div><p>A pattern can contain values, other patterns and alternatives:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/patternforms.vyrn">site/guide/patternforms.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:43;--cols:44"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Method</span> = <span class="s">&quot;GET&quot;</span> | <span class="s">&quot;POST&quot;</span> | <span class="s">&quot;DELETE&quot;</span>
+
+<span class="k">type</span> <span class="t">Found</span> = { path: <span class="t">String</span> }
+
+<span class="k">type</span> <span class="t">Moved</span> = { path: <span class="t">String</span>, forever: <span class="t">Bool</span> }
+
+<span class="k">type</span> <span class="t">Missing</span> = {}
+
+<span class="k">type</span> <span class="t">Answer</span> = <span class="t">Found</span> | <span class="t">Moved</span> | <span class="t">Missing</span>
+
+<span class="k">fn</span> <span class="f">writes</span>(m: <span class="t">Method</span>) -&gt; <span class="t">Bool</span> {
+    <span class="k">return</span> <span class="k">match</span> m {
+        <span class="s">&quot;GET&quot;</span> =&gt; <span class="k">false</span>,
+        <span class="s">&quot;POST&quot;</span> | <span class="s">&quot;DELETE&quot;</span> =&gt; <span class="k">true</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">status</span>(a: <span class="t">Option</span>&lt;<span class="t">Answer</span>&gt;) -&gt; <span class="t">Int64</span> {
+    <span class="k">return</span> <span class="k">match</span> a {
+        <span class="t">Some</span>(<span class="t">Found</span>(_)) =&gt; <span class="n">200</span>,
+        <span class="t">Some</span>(<span class="t">Moved</span>(_, <span class="k">true</span>)) =&gt; <span class="n">308</span>,
+        <span class="t">Some</span>(<span class="t">Moved</span>(_, <span class="k">false</span>)) =&gt; <span class="n">307</span>,
+        <span class="t">Some</span>(<span class="t">Missing</span>) | <span class="t">None</span> =&gt; <span class="n">404</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">plural</span>(n: <span class="t">Int64</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> n {
+        <span class="n">0</span> =&gt; <span class="s">&quot;no files&quot;</span>,
+        <span class="n">1</span> =&gt; <span class="s">&quot;one file&quot;</span>,
+        _ =&gt; <span class="s">&quot;</span><span class="i">\{</span>n<span class="i">}</span><span class="s"> files&quot;</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">writes</span>(<span class="s">&quot;POST&quot;</span>))
+    <span class="f">print</span>(<span class="f">status</span>(<span class="t">Some</span>(<span class="t">Moved</span>(<span class="s">&quot;/b&quot;</span>, <span class="k">true</span>))))
+    <span class="f">print</span>(<span class="f">status</span>(<span class="t">None</span>))
+    <span class="f">print</span>(<span class="f">plural</span>(<span class="n">7</span>))
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:44"><i class="said" style="--at:2;--ch:0;--len:11"></i><i class="mark" data-n="1" style="--at:2;--ch:40"></i><i class="said" style="--at:2;--ch:22;--len:17"></i><i class="mark" data-n="2" style="--at:2;--ch:43"></i><i class="said" style="--at:21;--ch:8;--len:14"></i><i class="mark" data-n="3" style="--at:21;--ch:31"></i><i class="said" style="--at:22;--ch:8;--len:20"></i><i class="mark" data-n="4" style="--at:22;--ch:37"></i><i class="said" style="--at:32;--ch:8;--len:17"></i><i class="mark" data-n="5" style="--at:32;--ch:27"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Method = "GET" | "POST" | "DELETE"
+
+type Found = { path: String }
+
+type Moved = { path: String, forever: Bool }
+
+type Missing = {}
+
+type Answer = Found | Moved | Missing
+
+fn writes(m: Method) -&gt; Bool {
+    return match m {
+        "GET" =&gt; false,
+        "POST" | "DELETE" =&gt; true,
+    }
+}
+
+fn status(a: Option&lt;Answer&gt;) -&gt; Int64 {
+    return match a {
+        Some(Found(_)) =&gt; 200,
+        Some(Moved(_, true)) =&gt; 308,
+        Some(Moved(_, false)) =&gt; 307,
+        Some(Missing) | None =&gt; 404,
+    }
+}
+
+fn plural(n: Int64) -&gt; String {
+    return match n {
+        0 =&gt; "no files",
+        1 =&gt; "one file",
+        _ =&gt; "\{n} files",
+    }
+}
+
+fn main() -&gt; Int64 {
+    print(writes("POST"))
+    print(status(Some(Moved("/b", true))))
+    print(status(None))
+    print(plural(7))
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">true</span>
+<span class="ol">308</span>
+<span class="ol">404</span>
+<span class="ol">7 files</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 3: </span>A union of strings. A <code>match</code> on it needs an arm for each string.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 3: </span>Either of the two.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 22: </span>A pattern inside a pattern.</span></li><li><i class="mark" data-n="4"></i><span><span class="sr-only">Line 23: </span>A literal in place of a name.</span></li><li><i class="mark" data-n="5"></i><span><span class="sr-only">Line 33: </span>A <code>match</code> on a plain number or string has to end with <code>_</code>.</span></li></ol><p>A pattern on an integer can be a range:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/rangepatterns.vyrn">site/guide/rangepatterns.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:23;--cols:43"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">digit</span>(c: <span class="t">UInt8</span>) -&gt; <span class="t">Option</span>&lt;<span class="t">Int64</span>&gt; {
+    <span class="k">return</span> <span class="k">match</span> c {
+        <span class="n">&#39;0&#39;</span>..=<span class="n">&#39;9&#39;</span> =&gt; <span class="t">Some</span>(<span class="t">Int64</span>(c) - <span class="n">48</span>),
+        <span class="n">&#39;a&#39;</span>..=<span class="n">&#39;f&#39;</span> =&gt; <span class="t">Some</span>(<span class="t">Int64</span>(c) - <span class="n">87</span>),
+        _ =&gt; <span class="t">None</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">kind</span>(status: <span class="t">UInt16</span>) -&gt; <span class="t">String</span> {
+    <span class="k">return</span> <span class="k">match</span> status {
+        <span class="n">0</span>..<span class="n">400</span> =&gt; <span class="s">&quot;fine&quot;</span>,
+        <span class="n">400</span>..<span class="n">500</span> =&gt; <span class="s">&quot;the request is wrong&quot;</span>,
+        <span class="n">500</span>..=<span class="n">65535</span> =&gt; <span class="s">&quot;the server failed&quot;</span>,
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">digit</span>(<span class="n">&#39;b&#39;</span>) ?? -<span class="n">1</span>)
+    <span class="f">print</span>(<span class="f">kind</span>(<span class="n">404</span>))
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:43"><i class="said" style="--at:4;--ch:8;--len:9"></i><i class="mark" data-n="1" style="--at:4;--ch:42"></i><i class="said" style="--at:12;--ch:8;--len:6"></i><i class="mark" data-n="2" style="--at:12;--ch:26"></i><i class="said" style="--at:14;--ch:8;--len:11"></i><i class="mark" data-n="3" style="--at:14;--ch:44"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+fn digit(c: UInt8) -&gt; Option&lt;Int64&gt; {
+    return match c {
+        '0'..='9' =&gt; Some(Int64(c) - 48),
+        'a'..='f' =&gt; Some(Int64(c) - 87),
+        _ =&gt; None,
+    }
+}
+
+fn kind(status: UInt16) -&gt; String {
+    return match status {
+        0..400 =&gt; "fine",
+        400..500 =&gt; "the request is wrong",
+        500..=65535 =&gt; "the server failed",
+    }
+}
+
+fn main() -&gt; Int64 {
+    print(digit('b') ?? -1)
+    print(kind(404))
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">11</span>
+<span class="ol">the request is wrong</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 5: </span>The bytes from <code><span class="w">'0'</span></code> to <code><span class="w">'9'</span></code>. <code><span class="w">..=</span></code> includes the last one.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 13: </span><code><span class="w">..</span></code> leaves the end out, so 400 is not in this range.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 15: </span>The three ranges cover every <code>UInt16</code>, so this <code>match</code> has no <code>_</code>.</span></li></ol></div></section><section class="band" id="let-else" data-key="let-else"><h2>Leave early with let else</h2><div><p><code>let else</code> binds a value for the rest of the function, or leaves it:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/letelse.vyrn">site/guide/letelse.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:16;--cols:89"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">portOf</span>(address: <span class="t">String</span>) -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="t">Some</span>(colon) = address.<span class="f">lastIndexOf</span>(<span class="s">&quot;:&quot;</span>) <span class="k">else</span> { <span class="k">return</span> <span class="n">80</span> }
+    <span class="k">let</span> <span class="t">Some</span>(port) = <span class="t">Int64</span>.<span class="f">parse</span>(address.<span class="f">substring</span>(colon + <span class="n">1</span>, address.byteLength)) <span class="k">else</span> {
+        <span class="k">return</span> <span class="n">80</span>
+    }
+    <span class="k">return</span> port
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="f">print</span>(<span class="f">portOf</span>(<span class="s">&quot;localhost:8080&quot;</span>))
+    <span class="f">print</span>(<span class="f">portOf</span>(<span class="s">&quot;localhost&quot;</span>))
+    <span class="f">print</span>(<span class="f">portOf</span>(<span class="s">&quot;localhost:web&quot;</span>))
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:89"><i class="said" style="--at:3;--ch:4;--len:15"></i><i class="mark" data-n="1" style="--at:3;--ch:66"></i><i class="said" style="--at:4;--ch:4;--len:14"></i><i class="mark" data-n="2" style="--at:4;--ch:90"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+fn portOf(address: String) -&gt; Int64 {
+    let Some(colon) = address.lastIndexOf(":") else { return 80 }
+    let Some(port) = Int64.parse(address.substring(colon + 1, address.byteLength)) else {
+        return 80
+    }
+    return port
+}
+
+fn main() -&gt; Int64 {
+    print(portOf("localhost:8080"))
+    print(portOf("localhost"))
+    print(portOf("localhost:web"))
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">8080</span>
+<span class="ol">80</span>
+<span class="ol">80</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 4: </span><code>colon</code> can be used in all lines below.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 5: </span>The <code>else</code> block has to leave the function or the loop, for example with <code>return</code> or <code>continue</code>.</span></li></ol></div></section><section class="band" id="recursive" data-key="recursive"><h2>Unions that hold themselves</h2><div><p>This binary tree is a union whose <code>Node</code> case holds two more trees:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/tree.vyrn">site/guide/tree.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:31;--cols:97"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Leaf</span> = {}
+
+<span class="k">type</span> <span class="t">Node</span>&lt;<span class="t">T</span>&gt; = { left: <span class="t">Tree</span>&lt;<span class="t">T</span>&gt;, value: <span class="t">T</span>, right: <span class="t">Tree</span>&lt;<span class="t">T</span>&gt; }
+
+<span class="k">type</span> <span class="t">Tree</span>&lt;<span class="t">T</span>&gt; = <span class="t">Leaf</span> | <span class="t">Node</span>&lt;<span class="t">T</span>&gt;
+
+<span class="k">fn</span> <span class="f">insert</span>(t: <span class="k">consume</span> <span class="t">Tree</span>&lt;<span class="t">Int64</span>&gt;, x: <span class="t">Int64</span>) -&gt; <span class="t">Tree</span>&lt;<span class="t">Int64</span>&gt; {
+    <span class="k">return</span> <span class="k">match</span> <span class="k">consume</span> t {
+        <span class="t">Leaf</span> =&gt; <span class="t">Node</span>(<span class="t">Leaf</span>, x, <span class="t">Leaf</span>),
+        <span class="t">Node</span>(l, v, r) =&gt; <span class="k">if</span> x &lt; v { <span class="t">Node</span>(<span class="f">insert</span>(l, x), v, r) } <span class="k">else</span> { <span class="t">Node</span>(l, v, <span class="f">insert</span>(r, x)) },
+    }
+}
+
+<span class="k">fn</span> <span class="f">show</span>(t: <span class="t">Tree</span>&lt;<span class="t">Int64</span>&gt;) {
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Node</span>(l, v, r) = t {
+        <span class="f">show</span>(l)
+        <span class="f">print</span>(v)
+        <span class="f">show</span>(r)
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> tree: <span class="t">Tree</span>&lt;<span class="t">Int64</span>&gt; = <span class="t">Leaf</span>
+    <span class="k">for</span> x <span class="k">in</span> [<span class="n">5</span>, <span class="n">2</span>, <span class="n">8</span>, <span class="n">1</span>, <span class="n">9</span>] {
+        tree = <span class="f">insert</span>(tree, x)
+    }
+    <span class="f">show</span>(tree)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:97"><i class="said" style="--at:6;--ch:0;--len:12"></i><i class="mark" data-n="1" style="--at:6;--ch:30"></i><i class="said" style="--at:9;--ch:11;--len:15"></i><i class="mark" data-n="2" style="--at:9;--ch:29"></i><i class="said" style="--at:11;--ch:8;--len:19"></i><i class="mark" data-n="3" style="--at:11;--ch:98"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Leaf = {}
+
+type Node&lt;T&gt; = { left: Tree&lt;T&gt;, value: T, right: Tree&lt;T&gt; }
+
+type Tree&lt;T&gt; = Leaf | Node&lt;T&gt;
+
+fn insert(t: consume Tree&lt;Int64&gt;, x: Int64) -&gt; Tree&lt;Int64&gt; {
+    return match consume t {
+        Leaf =&gt; Node(Leaf, x, Leaf),
+        Node(l, v, r) =&gt; if x &lt; v { Node(insert(l, x), v, r) } else { Node(l, v, insert(r, x)) },
+    }
+}
+
+fn show(t: Tree&lt;Int64&gt;) {
+    if let Node(l, v, r) = t {
+        show(l)
+        print(v)
+        show(r)
+    }
+}
+
+fn main() -&gt; Int64 {
+    let mut tree: Tree&lt;Int64&gt; = Leaf
+    for x in [5, 2, 8, 1, 9] {
+        tree = insert(tree, x)
+    }
+    show(tree)
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">1</span>
+<span class="ol">2</span>
+<span class="ol">5</span>
+<span class="ol">8</span>
+<span class="ol">9</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 7: </span>A leaf, or a node with two trees.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 10: </span>Moves the subtrees out of <code>t</code>.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 12: </span>Puts them into the new node. No part of the tree is copied.</span></li></ol><p><code>Option</code> and <code>Result</code> are unions of the standard library. <a href="../guide/errors.html">Errors</a> covers them.</p></div></section><section class="band" id="any" data-key="any"><h2>Types you do not know yet</h2><div><p>A union lists its types in one place. A library whose users add their own types can take <code>any Widget</code> instead:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/anyprotocol.vyrn">site/guide/anyprotocol.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:29;--cols:77"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">protocol</span> <span class="t">Widget</span> {
+    <span class="k">fn</span> <span class="f">draw</span>(<span class="k">self</span>) -&gt; <span class="t">String</span>
+}
+
+<span class="k">type</span> <span class="t">Button</span> = { label: <span class="t">String</span> }
+
+<span class="k">type</span> <span class="t">Bar</span> = { done: <span class="t">Int64</span> }
+
+<span class="k">impl</span> <span class="t">Widget</span> <span class="k">for</span> <span class="t">Button</span> {
+    <span class="k">fn</span> <span class="f">draw</span>(<span class="k">self</span>) -&gt; <span class="t">String</span> {
+        <span class="k">return</span> <span class="s">&quot;[ </span><span class="i">\{</span><span class="k">self</span>.label<span class="i">}</span><span class="s"> ]&quot;</span>
+    }
+}
+
+<span class="k">impl</span> <span class="t">Widget</span> <span class="k">for</span> <span class="t">Bar</span> {
+    <span class="k">fn</span> <span class="f">draw</span>(<span class="k">self</span>) -&gt; <span class="t">String</span> {
+        <span class="k">return</span> <span class="s">&quot;#&quot;</span>.<span class="f">repeat</span>(<span class="k">self</span>.done)
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> page: <span class="t">Array</span>&lt;<span class="k">any</span> <span class="t">Widget</span>&gt; = [<span class="t">Button</span> { label: <span class="s">&quot;Save&quot;</span> }, <span class="t">Bar</span> { done: <span class="n">5</span> }]
+    <span class="k">for</span> w <span class="k">in</span> page {
+        <span class="f">print</span>(w.<span class="f">draw</span>())
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:77"><i class="said" style="--at:2;--ch:0;--len:15"></i><i class="mark" data-n="1" style="--at:2;--ch:18"></i><i class="said" style="--at:23;--ch:14;--len:17"></i><i class="mark" data-n="2" style="--at:23;--ch:78"></i><i class="said" style="--at:25;--ch:14;--len:8"></i><i class="mark" data-n="3" style="--at:25;--ch:24"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+protocol Widget {
+    fn draw(self) -&gt; String
+}
+
+type Button = { label: String }
+
+type Bar = { done: Int64 }
+
+impl Widget for Button {
+    fn draw(self) -&gt; String {
+        return "[ \{self.label} ]"
+    }
+}
+
+impl Widget for Bar {
+    fn draw(self) -&gt; String {
+        return "#".repeat(self.done)
+    }
+}
+
+fn main() -&gt; Int64 {
+    let page: Array&lt;any Widget&gt; = [Button { label: "Save" }, Bar { done: 5 }]
+    for w in page {
+        print(w.draw())
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">[ Save ]</span>
+<span class="ol">#####</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 3: </span>The methods that each type has to have.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 24: </span>Holds values of all types with an <code>impl Widget</code>.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 26: </span>Calls the method of the value's own type.</span></li></ol><p>If all the types are known, use a union. <code>any Widget</code> has limits that a union does not have:</p><div class="scroller" role="region" tabindex="0" aria-label="Table"><table><thead><tr><th>Use</th><th>Result</th></tr></thead><tbody><tr><td><code>a <span class="w">==</span> b</code></td><td>refused, because the types can differ; compare what a method returns, or write <code>impl Eq for any Widget</code></td></tr><tr><td><code>match</code></td><td>cannot find out which type is inside</td></tr><tr><td><code>toJson</code>, <code>fromJson</code></td><td>refused</td></tr><tr><td>an <code><span class="w">Array&lt;Button&gt;</span></code> as an <code><span class="w">Array&lt;any</span> <span class="w">Widget&gt;</span></code></td><td>refused; put the values into a new array one at a time</td></tr></tbody></table></div><p>Each member of the protocol has to take <code>self</code>. The <a href="../language/unions.html#any-limits">reference</a> has the full list.</p></div></section><section class="band" id="any-storage" data-key="any-storage"><h2>The cost of any Widget</h2><div><p>This is the array of the previous example, beside an array of the union <code>type Item = Button | Bar</code>:</p><figure class="pic"><div class="sr-only"><ul><li><code><span class="w">Array&lt;Item&gt;</span></code>: in the variable address; on the heap length, <code>Button</code>, <code>Bar</code>; then text of <code>label</code></li><li><code><span class="w">Array&lt;any</span> <span class="w">Widget&gt;</span></code>: in the variable address; on the heap length, <code>Button</code>: address, <code>Bar</code>: address; then <code>label</code>; then text of <code>label</code></li></ul></div><div class="pic-stores" aria-hidden="true"><p class="head"><span>Type</span><span>In the variable</span><span>On the heap</span></p><div class="store"><b><code><span class="w">Array&lt;Item&gt;</span></code></b><span class="own"><span>address</span></span><span class="blocks"><span class="heap"><span>length</span><span><code>Button</code></span><span><code>Bar</code></span></span><span class="heap"><span>text of <code>label</code></span></span></span></div><div class="store"><b><code><span class="w">Array&lt;any</span> <span class="w">Widget&gt;</span></code></b><span class="own"><span>address</span></span><span class="blocks"><span class="heap"><span>length</span><span><code>Button</code>: address</span><span><code>Bar</code>: address</span></span><span class="heap"><span><code>label</code></span></span><span class="heap"><span>text of <code>label</code></span></span></span></div></div><figcaption>A record behind <code>any</code> has a heap block of its own</figcaption></figure><p>Both arrays own their widgets. A value moves in when it is stored, and is freed with the array. Filling an array of 1,000 buttons and bars allocated this many blocks:</p><div class="scroller" role="region" tabindex="0" aria-label="Table"><table><thead><tr><th>Array</th><th>Heap blocks</th></tr></thead><tbody><tr><td><code><span class="w">Array&lt;Item&gt;</span></code></td><td>1</td></tr><tr><td><code><span class="w">Array&lt;any</span> <span class="w">Widget&gt;</span></code></td><td>1,001</td></tr></tbody></table></div><p>A number, a <code>String</code> and a record of two <code>Int64</code> fields are stored in the element itself, without a block of their own.</p></div></section><nav aria-label="Chapters" class="pager"><a rel="prev" href="../guide/records.html" data-key="prev"><span class="eyebrow">Previous</span> Records and methods</a><a rel="next" href="../guide/ownership.html" data-key="next"><span class="eyebrow">Next</span> Ownership</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#unions"><a href="#unions">Unions</a></li><li data-key="#missing"><a href="#missing">A missing case does not compile</a></li><li data-key="#match"><a href="#match">match gives a value</a></li><li data-key="#patterns"><a href="#patterns">Patterns</a></li><li data-key="#let-else"><a href="#let-else">Leave early with let else</a></li><li data-key="#recursive"><a href="#recursive">Unions that hold themselves</a></li><li data-key="#any"><a href="#any">Types you do not know yet</a></li><li data-key="#any-storage"><a href="#any-storage">The cost of any Widget</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>

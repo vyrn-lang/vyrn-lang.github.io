@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arrays and maps — the Vyrn guide</title>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="oklch(0.97 0.005 255)"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="oklch(0.115 0.01 262)"><script>try{var r=document.documentElement,t=localStorage.getItem("vyrn.theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(sessionStorage.getItem("vyrn.mast")==="compact")r.classList.add("idecompact");r.setAttribute("data-js","on")}catch(e){document.documentElement.setAttribute("data-js","on")};(function(){var asked=false;function check(){var at=/assets\/[0-9a-f]+\//.exec(document.head.innerHTML);if(asked||!at)return;asked=true;fetch(location.href,{cache:"reload"}).then(function(r){return r.ok?r.text():""}).then(function(t){if(t&&t.indexOf(at[0])<0)location.reload()},function(){})}addEventListener("error",function(e){if(e.target!==window)check()},true);addEventListener("vyrn:missing",check)})()</script><link rel="stylesheet" href="../assets/844706ad7b60bc36/vyx.css"><link rel="stylesheet" href="../assets/844706ad7b60bc36/style.css"><script type="module" src="../assets/844706ad7b60bc36/vyrn-ui.js"></script><script type="module" src="../assets/844706ad7b60bc36/widgets.js"></script><link rel="icon" href="../assets/844706ad7b60bc36/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Vyrn releases" href="../releases.xml"><link rel="canonical" href="https://vyrn-lang.github.io/guide/collections.html"><meta property="og:site_name" content="Vyrn"><meta property="og:type" content="article"><meta property="og:title" content="Arrays and maps"><meta property="og:description" content="Arrays that grow, sorting and filtering, small arrays, maps with your own types as keys, sets, queues and ring buffers."><meta property="og:url" content="https://vyrn-lang.github.io/guide/collections.html"><meta property="og:image" content="https://vyrn-lang.github.io/cards/guide/collections.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arrays and maps: arrays.vyrn"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Arrays and maps"><meta name="twitter:description" content="Arrays that grow, sorting and filtering, small arrays, maps with your own types as keys, sets, queues and ring buffers."><meta property="article:section" content="Docs"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arrays and maps","description":"Arrays that grow, sorting and filtering, small arrays, maps with your own types as keys, sets, queues and ring buffers.","url":"https://vyrn-lang.github.io/guide/collections.html","image":"https://vyrn-lang.github.io/cards/guide/collections.jpg","inLanguage":"en"}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Arrays that grow, sorting and filtering, small arrays, maps with your own types as keys, sets, queues and ring buffers."></head>
+<body>
+<div class="shell"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../" class="wordmark">vyrn</a><details class="sitemenu"><summary>Menu</summary><nav class="nav" aria-label="Site"><a href="../language.html" data-owns="/language /guide /howto /web /tooling /docs /benchmarks" aria-current="page" data-key="/language.html">Docs</a><a href="../vyx.html" data-owns="/vyx" aria-current="" data-key="/vyx.html">Vyx</a><a href="../explore.html" data-owns="/explore" aria-current="" data-key="/explore.html">Explore</a><a href="../play.html" data-owns="/play" aria-current="" data-key="/play.html">Play</a></nav></details><div class="tools"><button type="button" class="find" data-find-open="" aria-label="Search this site. Press slash."><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg> <span class="word">Search<span class="hint"> docs, reference…</span></span> <kbd class="key">/</kbd></button><a class="gh" href="https://github.com/vyrn-lang/vyrn"><svg viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Vyrn on GitHub"><path fill="currentColor" d="M32 0C14 0 0 14 0 32c0 21 19 30 22 30c2 0 2-1 2-2v-5c-7 2-10-2-11-5c0 0 0-1-2-3c-1-1-5-3-1-3c3 0 5 4 5 4c3 4 7 3 9 2c0-2 2-4 2-4c-8-1-14-4-14-15q0-6 3-9s-2-4 0-9c0 0 5 0 9 4c3-2 13-2 16 0c4-4 9-4 9-4c2 7 0 9 0 9q3 3 3 9c0 11-7 14-14 15c1 1 2 3 2 6v8c0 1 0 2 2 2c3 0 22-9 22-30C64 14 50 0 32 0"/></svg></a><button class="cycle theme" type="button" data-cycle="data-theme" data-store="vyrn.theme" data-v-3d88be39=""><span class="name" data-v-3d88be39="">Theme: </span><span class="choice" data-value="" data-v-3d88be39="" data-key="">System</span><span class="choice" data-value="light" data-v-3d88be39="" data-key="light">Light</span><span class="choice" data-value="dark" data-v-3d88be39="" data-key="dark">Dark</span></button></div></header><nav class="subnav" data-nav-swap="subnav" aria-label="Documentation sections"><a href="../language.html" aria-current="" data-key="/language.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Language</a><a href="../guide.html" aria-current="true" data-key="/guide.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>Guide</a><a href="../howto.html" aria-current="" data-key="/howto.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>How-to</a><a href="../web.html" aria-current="" data-key="/web.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Web</a><a href="../vyx.html" aria-current="" data-key="/vyx.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>Vyx</a><a href="../tooling.html" aria-current="" data-key="/tooling.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 2v4l-2 1l-3-3l-4 4l3 3l-1 2H2v6h4l1 2l-3 3l4 4l3-3l2 1v4h6v-4l2-1l3 3l4-4l-3-3l1-2h4v-6h-4l-1-2l3-3l-4-4l-3 3l-2-1V2Z"/><circle cx="16" cy="16" r="4"/></g></svg></span>Tooling</a><a href="../docs.html" aria-current="" data-key="/docs.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Reference</a><a href="../benchmarks.html" aria-current="" data-key="/benchmarks.html"><span class="slot"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Benchmarks</a></nav><div class="findbox" data-find="" hidden=""><div class="findpanel" role="dialog" aria-modal="true" aria-label="Search"><div class="findrow"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="14" cy="14" r="12"/><path d="m23 23l7 7"/></g></svg><input type="search" data-find-input="" aria-label="Search the docs, the reference, packages" placeholder="Search the docs, the reference, packages" autocomplete="off" spellcheck="false" aria-controls="find-results"><kbd class="key">esc</kbd></div><div class="findtabs" data-find-tabs=""><button type="button" class="on" data-sect="">All</button><button type="button" data-sect="Docs">Docs</button><button type="button" data-sect="Reference">Reference</button><button type="button" data-sect="Packages">Packages</button><button type="button" data-sect="Releases">Releases</button><span class="keys"><kbd class="key">tab</kbd> section <kbd class="key">↑</kbd><kbd class="key">↓</kbd> move <kbd class="key">↵</kbd> open</span></div><div id="find-results" data-find-results="" role="listbox" aria-label="Results"></div><p class="cap" data-find-note="">Type to search, or try <button type="button" data-try="">Map</button>, <button type="button" data-try="">readLine</button> or <button type="button" data-try="">panic</button>.</p></div></div><noscript><p class="notice">Search needs JavaScript. <a href="../docs.html">The reference landing</a> filters its own module list without it.</p></noscript><div id="root"><div id="main" class="skip-target" tabindex="-1"></div><main class="page docs"><aside class="docstree"><details class="treebox"><summary>The guide</summary><ul><li data-key="#First steps"><div role="group" aria-label="First steps"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7S9 1 2 6v22c7-5 14 0 14 0s7-5 14 0V6c-7-5-14 1-14 1m0 0v21"/></svg></span>First steps</span><ul><li data-key="/guide/getting-started.html"><a href="../guide/getting-started.html"><span>Getting started</span></a></li><li data-key="/guide/coming-from.html"><a href="../guide/coming-from.html"><span>Coming from another language</span></a></li><li data-key="/guide/values.html"><a href="../guide/values.html"><span>Values and types</span></a></li><li data-key="/guide/control.html"><a href="../guide/control.html"><span>Conditions and loops</span></a></li><li data-key="/guide/records.html"><a href="../guide/records.html"><span>Records and methods</span></a></li><li data-key="/guide/unions.html"><a href="../guide/unions.html"><span>Unions and match</span></a></li></ul></div></li><li data-key="#The memory model"><div role="group" aria-label="The memory model"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10v18h24V10M2 4v6h28V4Zm10 11h8"/></svg></span>The memory model</span><ul><li data-key="/guide/ownership.html"><a href="../guide/ownership.html"><span>Ownership</span></a></li><li data-key="/guide/copies.html"><a href="../guide/copies.html"><span>Copies, moves and storage</span></a></li><li data-key="/guide/collections.html"><a href="../guide/collections.html" aria-current="page"><span>Arrays and maps</span></a></li><li data-key="/guide/streams.html"><a href="../guide/streams.html"><span>Streams</span></a></li></ul></div></li><li data-key="#Abstractions"><div role="group" aria-label="Abstractions"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9l-7 8l7 8M22 9l7 8l-7 8M18 7l-4 20"/></svg></span>Abstractions</span><ul><li data-key="/guide/protocols.html"><a href="../guide/protocols.html"><span>Protocols</span></a></li><li data-key="/guide/operators.html"><a href="../guide/operators.html"><span>Operators on your types</span></a></li><li data-key="/guide/where.html"><a href="../guide/where.html"><span>Conditions with where</span></a></li><li data-key="/guide/generics.html"><a href="../guide/generics.html"><span>Generics</span></a></li><li data-key="/guide/containers.html"><a href="../guide/containers.html"><span>Containers of your own</span></a></li><li data-key="/guide/literals.html"><a href="../guide/literals.html"><span>Literals for your types</span></a></li><li data-key="/guide/functions.html"><a href="../guide/functions.html"><span>Function values and closures</span></a></li><li data-key="/guide/modules.html"><a href="../guide/modules.html"><span>Modules and imports</span></a></li></ul></div></li><li data-key="#Programs"><div role="group" aria-label="Programs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16h7l3 13l4-26l3 13h7"/></svg></span>Programs</span><ul><li data-key="/guide/errors.html"><a href="../guide/errors.html"><span>Errors</span></a></li><li data-key="/guide/json.html"><a href="../guide/json.html"><span>JSON and validation</span></a></li><li data-key="/guide/files.html"><a href="../guide/files.html"><span>Files</span></a></li><li data-key="/guide/cli.html"><a href="../guide/cli.html"><span>Command-line programs</span></a></li><li data-key="/guide/patterns.html"><a href="../guide/patterns.html"><span>Regular expressions</span></a></li><li data-key="/guide/logging.html"><a href="../guide/logging.html"><span>Logging</span></a></li><li data-key="/guide/tasks.html"><a href="../guide/tasks.html"><span>Waiting and tasks</span></a></li><li data-key="/guide/clock.html"><a href="../guide/clock.html"><span>Time, random numbers and settings</span></a></li><li data-key="/guide/generators.html"><a href="../guide/generators.html"><span>Generators and annotations</span></a></li><li data-key="/guide/languages.html"><a href="../guide/languages.html"><span>Your own languages</span></a></li><li data-key="/guide/grammars.html"><a href="../guide/grammars.html"><span>Larger languages</span></a></li></ul></div></li><li data-key="#Other systems"><div role="group" aria-label="Other systems"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8s6-6 9-3s2 7-3 11s-8 5-10 1m0 7s-6 6-9 3s-2-7 3-11s8-5 10-1"/></svg></span>Other systems</span><ul><li data-key="/guide/databases.html"><a href="../guide/databases.html"><span>Databases</span></a></li><li data-key="/guide/stores.html"><a href="../guide/stores.html"><span>Redis and S3</span></a></li><li data-key="/guide/sockets.html"><a href="../guide/sockets.html"><span>Sockets</span></a></li><li data-key="/guide/windows.html"><a href="../guide/windows.html"><span>Windows and drawing</span></a></li><li data-key="/guide/desktop-apps.html"><a href="../guide/desktop-apps.html"><span>Desktop apps</span></a></li><li data-key="/guide/three-dimensions.html"><a href="../guide/three-dimensions.html"><span>Draw in 3D</span></a></li><li data-key="/guide/c-libraries.html"><a href="../guide/c-libraries.html"><span>C libraries</span></a></li><li data-key="/guide/rust-crates.html"><a href="../guide/rust-crates.html"><span>Rust crates</span></a></li><li data-key="/guide/webassembly.html"><a href="../guide/webassembly.html"><span>WebAssembly</span></a></li></ul></div></li><li data-key="#Speed"><div role="group" aria-label="Speed"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M16 8v8l4 4"/></g></svg></span>Speed</span><ul><li data-key="/guide/profiling.html"><a href="../guide/profiling.html"><span>Find what is slow</span></a></li><li data-key="/guide/threads.html"><a href="../guide/threads.html"><span>Work on every CPU</span></a></li><li data-key="/guide/gpu.html"><a href="../guide/gpu.html"><span>Run it on the GPU</span></a></li><li data-key="/guide/simd.html"><a href="../guide/simd.html"><span>Many numbers at once</span></a></li></ul></div></li><li data-key="#Proofs"><div role="group" aria-label="Proofs"><span><span aria-hidden="true" data-key="icon"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 20l10 8L30 4"/></svg></span>Proofs</span><ul><li data-key="/guide/rules.html"><a href="../guide/rules.html"><span>Rules the compiler proves</span></a></li><li data-key="/guide/invariants.html"><a href="../guide/invariants.html"><span>Helping the prover</span></a></li><li data-key="/guide/theorems.html"><a href="../guide/theorems.html"><span>A first theorem</span></a></li><li data-key="/guide/induction.html"><a href="../guide/induction.html"><span>Induction and cases</span></a></li><li data-key="/guide/laws.html"><a href="../guide/laws.html"><span>Laws</span></a></li><li data-key="/guide/proved.html"><a href="../guide/proved.html"><span>A proved module</span></a></li></ul></div></li></ul></details></aside><div class="crumbrow"><nav aria-label="Breadcrumb" class="crumbs"><ol><li data-key="/guide.html"><a href="../guide.html">Guide</a></li><li><span aria-current="page">Chapter 9 of 48</span></li></ol></nav><div class="docutils"><a class="btn" href="../guide/collections.md" data-copy-md="">Copy page</a><div data-v-2384ff61="" class="pagemenu"><button type="button" aria-haspopup="menu" popovertarget="page-actions" data-v-2384ff61=""><span class="gl">▾</span></button><div class="menu" role="menu" popover="auto" id="page-actions" aria-label="More page actions" data-v-2384ff61=""><a role="menuitem" href="../guide/collections.md" data-copy-md=""><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4h8V2zm-1 2H6v26h20V4h-5"/></svg></span><span class="t"><span>Copy page</span><span class="d">Markdown, ready to paste into an LLM</span></span></a><a role="menuitem" href="../guide/collections.md"><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v28h20V10l-8-8Zm12 0v8h8"/></svg></span><span class="t"><span>View as Markdown</span><span class="d">This page as plain text</span></span></a><a role="menuitem" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvyrn-lang.github.io%2Fguide%2Fcollections.md%20%28the%20Vyrn%20documentation%20page%20%22Arrays%20and%20maps%22%29%20so%20I%20can%20ask%20questions%20about%20it."><span class="ic"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9H3v20h20V18M18 4h10v10m0-10L14 18"/></svg></span><span class="t"><span>Open in Claude</span><span class="d">Ask Claude about this page</span></span></a></div></div></div></div><section class="hero"><h1 class="display">Arrays and maps</h1><p class="lede">Arrays that grow, sorting and filtering, small arrays, maps with your own types as keys, sets, queues and ring buffers.</p></section><section class="band" id="arrays" data-key="arrays"><h2>Arrays</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/arrays.vyrn">site/guide/arrays.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:18;--cols:50"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> xs: <span class="t">Array</span>&lt;<span class="t">Int64</span>&gt; = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+    xs.<span class="f">push</span>(<span class="n">4</span>)
+    xs[<span class="n">0</span>] = <span class="n">10</span>
+
+    <span class="k">let</span> <span class="k">mut</span> total = <span class="n">0</span>
+    <span class="k">for</span> x <span class="k">in</span> xs {
+        total += x
+    }
+    <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>xs.length<span class="i">}</span><span class="s"> numbers, </span><span class="i">\{</span>total<span class="i">}</span><span class="s"> in all&quot;</span>)
+
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(last) = xs.<span class="f">pop</span>() {
+        <span class="f">print</span>(<span class="s">&quot;took </span><span class="i">\{</span>last<span class="i">}</span><span class="s">, </span><span class="i">\{</span>xs.length<span class="i">}</span><span class="s"> left&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:50"><i class="said" style="--at:3;--ch:16;--len:12"></i><i class="mark" data-n="1" style="--at:3;--ch:41"></i><i class="said" style="--at:5;--ch:4;--len:10"></i><i class="mark" data-n="2" style="--at:5;--ch:15"></i><i class="said" style="--at:13;--ch:24;--len:8"></i><i class="mark" data-n="3" style="--at:13;--ch:35"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    let mut xs: Array&lt;Int64&gt; = [1, 2, 3]
+    xs.push(4)
+    xs[0] = 10
+
+    let mut total = 0
+    for x in xs {
+        total += x
+    }
+    print("\{xs.length} numbers, \{total} in all")
+
+    if let Some(last) = xs.pop() {
+        print("took \{last}, \{xs.length} left")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">4 numbers, 19 in all</span>
+<span class="ol">took 4, 3 left</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 4: </span>Written out, because <code><span class="w">[1,</span> <span class="w">2,</span> <span class="w">3]</span></code> alone is an array with a fixed length of three.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 6: </span>An index outside the array stops the program.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 14: </span>An <code>Option</code>, which is <code>None</code> for an empty array.</span></li></ol></div></section><section class="band" id="work" data-key="work"><h2>Work on a whole array</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/arraywork.vyrn">site/guide/arraywork.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:17;--cols:93"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Player</span> = { name: <span class="t">String</span>, points: <span class="t">Int64</span> }
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> players: <span class="t">Array</span>&lt;<span class="t">Player</span>&gt; = [<span class="t">Player</span>(<span class="s">&quot;Ada&quot;</span>, <span class="n">41</span>), <span class="t">Player</span>(<span class="s">&quot;Grace&quot;</span>, <span class="n">87</span>), <span class="t">Player</span>(<span class="s">&quot;Alan&quot;</span>, <span class="n">63</span>)]
+
+    <span class="k">let</span> best = players.<span class="f">sortBy</span>(p -&gt; -p.points)
+    <span class="f">print</span>(<span class="t">String</span>.<span class="f">join</span>(best.<span class="f">map</span>(p -&gt; p.name.<span class="f">copy</span>()), <span class="s">&quot;, &quot;</span>))
+
+    <span class="k">let</span> passed = players.<span class="f">filter</span>(p -&gt; p.points &gt; <span class="n">50</span>)
+    <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>passed.length<span class="i">}</span><span class="s"> passed&quot;</span>)
+
+    <span class="k">let</span> total = players.<span class="f">fold</span>(<span class="n">0</span>, (sum, p) -&gt; sum + p.points)
+    <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>total<span class="i">}</span><span class="s"> points in all&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:93"><i class="said" style="--at:7;--ch:15;--len:14"></i><i class="mark" data-n="1" style="--at:7;--ch:46"></i><i class="said" style="--at:10;--ch:17;--len:14"></i><i class="mark" data-n="2" style="--at:10;--ch:52"></i><i class="said" style="--at:13;--ch:16;--len:12"></i><i class="mark" data-n="3" style="--at:13;--ch:60"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Player = { name: String, points: Int64 }
+
+fn main() -&gt; Int64 {
+    let players: Array&lt;Player&gt; = [Player("Ada", 41), Player("Grace", 87), Player("Alan", 63)]
+
+    let best = players.sortBy(p -&gt; -p.points)
+    print(String.join(best.map(p -&gt; p.name.copy()), ", "))
+
+    let passed = players.filter(p -&gt; p.points &gt; 50)
+    print("\{passed.length} passed")
+
+    let total = players.fold(0, (sum, p) -&gt; sum + p.points)
+    print("\{total} points in all")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">Grace, Alan, Ada</span>
+<span class="ol">2 passed</span>
+<span class="ol">191 points in all</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 8: </span>Returns a new array, and <code>players</code> keeps its order. The minus puts the largest first.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 11: </span>Keeps the elements for which the function returns <code>true</code>.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 14: </span>Combines all elements into one value, starting with 0.</span></li></ol><p>Two functions change an array in place:</p><div class="scroller" role="region" tabindex="0" aria-label="Table"><table><thead><tr><th>Call</th><th>Effect</th></tr></thead><tbody><tr><td><code><span class="w">a.append(b)</span></code></td><td>moves the elements of <code>b</code> to the end of <code>a</code></td></tr><tr><td><code><span class="w">a.swapRemove(i)</span></code></td><td>removes one element and puts the last one in its place</td></tr></tbody></table></div><p>To sort by comparing two elements, pass a function to <code>sortWith</code>. <a href="../docs/std/arrays.html">std/arrays</a> lists all functions.</p></div></section><section class="band" id="small" data-key="small"><h2>Small arrays</h2><div><p>A <code>SmallArray</code> stores its first elements inside the value. It suits lists that are short in most cases:</p><pre class="code"><span class="k">import</span> { <span class="t">SmallArray</span> } <span class="k">from</span> <span class="s">&quot;std/collections/small-array&quot;</span>
+
+<span class="k">let</span> <span class="k">mut</span> <span class="vd">tags</span>: <span class="t">SmallArray</span>&lt;<span class="t">String</span>, <span class="n">8</span>&gt; = []
+tags.<span class="f">push</span>(<span class="s">&quot;new&quot;</span>)</pre><p>Heap memory is allocated when a ninth element is added. <a href="../docs/std/collections/small-array.html">std/collections/small-array</a> lists its functions. If there are never more than eight, use <code><span class="w">BoundedArray&lt;String,</span> <span class="w">8&gt;</span></code>, which needs no import and never allocates.</p></div></section><section class="band" id="maps" data-key="maps"><h2>Maps</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/maps.vyrn">site/guide/maps.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:15;--cols:55"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> scores: <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Int64</span>&gt; = [:]
+    scores[<span class="s">&quot;ada&quot;</span>] = <span class="n">5</span>
+    scores[<span class="s">&quot;grace&quot;</span>] = <span class="n">8</span>
+    scores[<span class="s">&quot;ada&quot;</span>] = <span class="n">6</span>
+
+    <span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(score) = scores[<span class="s">&quot;ada&quot;</span>] {
+        <span class="f">print</span>(<span class="s">&quot;ada has </span><span class="i">\{</span>score<span class="i">}</span><span class="s">&quot;</span>)
+    }
+    <span class="f">print</span>(<span class="s">&quot;hopper has </span><span class="i">\{</span>scores[<span class="s">&quot;hopper&quot;</span>] ?? <span class="n">0</span><span class="i">}</span><span class="s">&quot;</span>)
+    <span class="f">print</span>(<span class="s">&quot;names: </span><span class="i">\{</span><span class="t">String</span>.<span class="f">join</span>(scores.<span class="f">keys</span>(), <span class="s">&quot;, &quot;</span>)<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:55"><i class="said" style="--at:3;--ch:41;--len:3"></i><i class="mark" data-n="1" style="--at:3;--ch:45"></i><i class="said" style="--at:6;--ch:4;--len:17"></i><i class="mark" data-n="2" style="--at:6;--ch:22"></i><i class="said" style="--at:8;--ch:4;--len:18"></i><i class="mark" data-n="3" style="--at:8;--ch:41"></i><i class="said" style="--at:11;--ch:41;--len:4"></i><i class="mark" data-n="4" style="--at:11;--ch:49"></i><i class="said" style="--at:12;--ch:32;--len:13"></i><i class="mark" data-n="5" style="--at:12;--ch:56"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    let mut scores: Map&lt;String, Int64&gt; = [:]
+    scores["ada"] = 5
+    scores["grace"] = 8
+    scores["ada"] = 6
+
+    if let Some(score) = scores["ada"] {
+        print("ada has \{score}")
+    }
+    print("hopper has \{scores["hopper"] ?? 0}")
+    print("names: \{String.join(scores.keys(), ", ")}")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">ada has 6</span>
+<span class="ol">hopper has 0</span>
+<span class="ol">names: ada, grace</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 4: </span>An empty map.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 7: </span>Replaces the value and keeps the key's place.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 9: </span>Reading a key returns an <code>Option</code>, because the key may be missing.</span></li><li><i class="mark" data-n="4"></i><span><span class="sr-only">Line 12: </span>The value for a missing key.</span></li><li><i class="mark" data-n="5"></i><span><span class="sr-only">Line 13: </span>The order in which the keys were first added.</span></li></ol><p>In JSON, a map is an object. Its keys can be strings, integers or <code>Bool</code>. See <a href="../guide/json.html">JSON and validation</a>.</p></div></section><section class="band" id="mapwork" data-key="mapwork"><h2>Count, test and remove</h2><div><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/mapwork.vyrn">site/guide/mapwork.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:23;--cols:54"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">Seat</span> = { row: <span class="t">Int64</span>, letter: <span class="t">String</span> }
+
+<span class="k">fn</span> <span class="f">countWords</span>(text: <span class="t">String</span>) -&gt; <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Int64</span>&gt; {
+    <span class="k">let</span> <span class="k">mut</span> counts: <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Int64</span>&gt; = [:]
+    <span class="k">for</span> word <span class="k">in</span> text.<span class="f">splitWhitespace</span>() {
+        counts.<span class="f">getOrInsert</span>(word, <span class="n">0</span>) += <span class="n">1</span>
+    }
+    <span class="k">return</span> counts
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> counts = <span class="f">countWords</span>(<span class="s">&quot;the cat and the dog&quot;</span>)
+    <span class="k">for</span> e <span class="k">in</span> counts.<span class="f">entries</span>() {
+        <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>e.key<span class="i">}</span><span class="s">: </span><span class="i">\{</span>e.value<span class="i">}</span><span class="s">&quot;</span>)
+    }
+
+    <span class="k">let</span> <span class="k">mut</span> taken: <span class="t">Map</span>&lt;<span class="t">Seat</span>, <span class="t">String</span>&gt; = [:]
+    taken[<span class="t">Seat</span>(<span class="n">12</span>, <span class="s">&quot;A&quot;</span>)] = <span class="s">&quot;Ada&quot;</span>
+    <span class="f">print</span>(<span class="s">&quot;12B is taken: </span><span class="i">\{</span>taken.<span class="f">has</span>(<span class="t">Seat</span>(<span class="n">12</span>, <span class="s">&quot;B&quot;</span>))<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:54"><i class="said" style="--at:18;--ch:19;--len:17"></i><i class="mark" data-n="1" style="--at:18;--ch:43"></i><i class="said" style="--at:7;--ch:8;--len:32"></i><i class="mark" data-n="2" style="--at:7;--ch:41"></i><i class="said" style="--at:14;--ch:13;--len:16"></i><i class="mark" data-n="3" style="--at:14;--ch:32"></i><i class="said" style="--at:20;--ch:27;--len:10"></i><i class="mark" data-n="4" style="--at:20;--ch:55"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type Seat = { row: Int64, letter: String }
+
+fn countWords(text: String) -&gt; Map&lt;String, Int64&gt; {
+    let mut counts: Map&lt;String, Int64&gt; = [:]
+    for word in text.splitWhitespace() {
+        counts.getOrInsert(word, 0) += 1
+    }
+    return counts
+}
+
+fn main() -&gt; Int64 {
+    let counts = countWords("the cat and the dog")
+    for e in counts.entries() {
+        print("\{e.key}: \{e.value}")
+    }
+
+    let mut taken: Map&lt;Seat, String&gt; = [:]
+    taken[Seat(12, "A")] = "Ada"
+    print("12B is taken: \{taken.has(Seat(12, "B"))}")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">the: 2</span>
+<span class="ol">cat: 1</span>
+<span class="ol">and: 1</span>
+<span class="ol">dog: 1</span>
+<span class="ol">12B is taken: false</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 19: </span>A record is a key if all its fields can be.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 8: </span>Changes the value in the map. A missing key is added with 0 first.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 15: </span>The keys with their values. <code>for word in counts</code> visits the keys alone.</span></li><li><i class="mark" data-n="4"></i><span><span class="sr-only">Line 21: </span>Tests for a key. <code><span class="w">taken.remove(k)</span></code> removes one.</span></li></ol><p>The same call works for a map of arrays:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/mapgroup.vyrn">site/guide/mapgroup.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:10;--cols:72"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> byLetter: <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Array</span>&lt;<span class="t">String</span>&gt;&gt; = [:]
+    <span class="k">for</span> name <span class="k">in</span> [<span class="s">&quot;Ada&quot;</span>, <span class="s">&quot;Alan&quot;</span>, <span class="s">&quot;Grace&quot;</span>] {
+        byLetter.<span class="f">getOrInsert</span>(name.<span class="f">substring</span>(<span class="n">0</span>, <span class="n">1</span>), []).<span class="f">push</span>(name.<span class="f">copy</span>())
+    }
+    <span class="f">print</span>(<span class="s">&quot;A: </span><span class="i">\{</span>byLetter[<span class="s">&quot;A&quot;</span>] ?? []<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:72"><i class="said" style="--at:5;--ch:51;--len:9"></i><i class="mark" data-n="1" style="--at:5;--ch:73"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+fn main() -&gt; Int64 {
+    let mut byLetter: Map&lt;String, Array&lt;String&gt;&gt; = [:]
+    for name in ["Ada", "Alan", "Grace"] {
+        byLetter.getOrInsert(name.substring(0, 1), []).push(name.copy())
+    }
+    print("A: \{byLetter["A"] ?? []}")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">A: [Ada, Alan]</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 6: </span>Adds to the array in the map. Nothing is copied or stored back.</span></li></ol><p><code>Float64</code> cannot be a key. <code>NaN</code> is not equal to itself, and an entry stored under it could not be found again.</p></div></section><section class="band" id="keys" data-key="keys"><h2>Your type as a key</h2><div><p>A record can be a key without further code. Write both <code>impl</code>s if two different values count as the same key:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/citykey.vyrn">site/guide/citykey.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:22;--cols:58"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+
+<span class="k">type</span> <span class="t">City</span> = { name: <span class="t">String</span> }
+
+<span class="k">impl</span> <span class="t">Eq</span> <span class="k">for</span> <span class="t">City</span> {
+    <span class="k">fn</span> <span class="f">eq</span>(<span class="k">self</span>, other: <span class="t">City</span>) -&gt; <span class="t">Bool</span> {
+        <span class="k">return</span> <span class="k">self</span>.name.<span class="f">toLower</span>() == other.name.<span class="f">toLower</span>()
+    }
+}
+
+<span class="k">impl</span> <span class="t">Hashable</span> <span class="k">for</span> <span class="t">City</span> {
+    <span class="k">fn</span> <span class="f">hash</span>(<span class="k">self</span>) -&gt; <span class="t">UInt64</span> {
+        <span class="k">return</span> <span class="k">self</span>.name.<span class="f">toLower</span>().<span class="f">hash</span>()
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> visits: <span class="t">Map</span>&lt;<span class="t">City</span>, <span class="t">Int64</span>&gt; = [:]
+    visits[<span class="t">City</span>(<span class="s">&quot;Oslo&quot;</span>)] = <span class="n">2</span>
+    <span class="f">print</span>(visits[<span class="t">City</span>(<span class="s">&quot;OSLO&quot;</span>)] ?? <span class="n">0</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:58"><i class="said" style="--at:4;--ch:0;--len:16"></i><i class="mark" data-n="1" style="--at:4;--ch:19"></i><i class="said" style="--at:10;--ch:0;--len:22"></i><i class="mark" data-n="2" style="--at:10;--ch:25"></i><i class="said" style="--at:19;--ch:17;--len:12"></i><i class="mark" data-n="3" style="--at:19;--ch:37"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+
+type City = { name: String }
+
+impl Eq for City {
+    fn eq(self, other: City) -&gt; Bool {
+        return self.name.toLower() == other.name.toLower()
+    }
+}
+
+impl Hashable for City {
+    fn hash(self) -&gt; UInt64 {
+        return self.name.toLower().hash()
+    }
+}
+
+fn main() -&gt; Int64 {
+    let mut visits: Map&lt;City, Int64&gt; = [:]
+    visits[City("Oslo")] = 2
+    print(visits[City("OSLO")] ?? 0)
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">2</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 5: </span>Ignores upper and lower case.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 11: </span>Equal keys need the same hash, so it ignores case too.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 20: </span>Finds the entry of <code>Oslo</code>.</span></li></ol></div></section><section class="band" id="sets" data-key="sets"><h2>Sets</h2><div><p>A <code>Set</code> holds each value once:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/sets.vyrn">site/guide/sets.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:15;--cols:55"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Set</span> } <span class="k">from</span> <span class="s">&quot;std/collections/set&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> seen: <span class="t">Set</span>&lt;<span class="t">String</span>&gt; = <span class="t">Set</span>.<span class="f">of</span>([<span class="s">&quot;pear&quot;</span>, <span class="s">&quot;fig&quot;</span>])
+    <span class="f">print</span>(seen.<span class="f">add</span>(<span class="s">&quot;fig&quot;</span>))
+    <span class="f">print</span>(seen.<span class="f">add</span>(<span class="s">&quot;kiwi&quot;</span>))
+    <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>seen.length<span class="i">}</span><span class="s"> fruits&quot;</span>)
+
+    <span class="k">let</span> green = <span class="t">Set</span>.<span class="f">of</span>([<span class="s">&quot;kiwi&quot;</span>, <span class="s">&quot;lime&quot;</span>])
+    <span class="k">for</span> fruit <span class="k">in</span> seen.<span class="f">intersection</span>(green) {
+        <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>fruit<span class="i">}</span><span class="s"> is in both&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:55"><i class="said" style="--at:5;--ch:10;--len:15"></i><i class="mark" data-n="1" style="--at:5;--ch:27"></i><i class="said" style="--at:10;--ch:17;--len:24"></i><i class="mark" data-n="2" style="--at:10;--ch:44"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Set } from "std/collections/set"
+
+fn main() -&gt; Int64 {
+    let mut seen: Set&lt;String&gt; = Set.of(["pear", "fig"])
+    print(seen.add("fig"))
+    print(seen.add("kiwi"))
+    print("\{seen.length} fruits")
+
+    let green = Set.of(["kiwi", "lime"])
+    for fruit in seen.intersection(green) {
+        print("\{fruit} is in both")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">false</span>
+<span class="ol">true</span>
+<span class="ol">3 fruits</span>
+<span class="ol">kiwi is in both</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 6: </span><code>false</code>, because the value is already in the set.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 11: </span>The values of both sets. <code>union</code> and <code>difference</code> work the same way.</span></li></ol><p>The values keep the order in which they were added. A set takes the same types as the keys of a map.</p><p>A <code>BitSet</code> holds whole numbers from 0 up, and takes one bit for each:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/bitsets.vyrn">site/guide/bitsets.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:10;--cols:48"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">BitSet</span> } <span class="k">from</span> <span class="s">&quot;std/collections/bit-set&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> taken: <span class="t">BitSet</span> = [<span class="n">3</span>, <span class="n">64</span>, <span class="n">7</span>]
+    <span class="f">print</span>(taken.<span class="f">add</span>(<span class="n">7</span>))
+    <span class="f">print</span>(taken)
+    <span class="f">print</span>(taken.<span class="f">next</span>(<span class="n">8</span>) ?? -<span class="n">1</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:48"><i class="said" style="--at:4;--ch:19;--len:19"></i><i class="mark" data-n="1" style="--at:4;--ch:39"></i><i class="said" style="--at:7;--ch:10;--len:13"></i><i class="mark" data-n="2" style="--at:7;--ch:31"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { BitSet } from "std/collections/bit-set"
+
+fn main() -&gt; Int64 {
+    let mut taken: BitSet = [3, 64, 7]
+    print(taken.add(7))
+    print(taken)
+    print(taken.next(8) ?? -1)
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">false</span>
+<span class="ol">{3, 7, 64}</span>
+<span class="ol">64</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 5: </span>The set keeps its numbers in order of size.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 8: </span>The smallest number that is 8 or more.</span></li></ol><p>It is faster than a <code><span class="w">Set&lt;Int64&gt;</span></code>. Its memory grows with the largest number: a set that holds 8,000,000 takes a megabyte.</p></div></section><section class="band" id="queues" data-key="queues"><h2>Queues</h2><div><p>A <code>Deque</code> adds and removes values at both ends:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/queues.vyrn">site/guide/queues.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:11;--cols:52"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Deque</span> } <span class="k">from</span> <span class="s">&quot;std/collections/deque&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> line = <span class="t">Deque</span>.<span class="f">of</span>([<span class="s">&quot;Ana&quot;</span>, <span class="s">&quot;Ben&quot;</span>])
+    line.<span class="f">pushBack</span>(<span class="s">&quot;Cleo&quot;</span>)
+    line.<span class="f">pushFront</span>(<span class="s">&quot;Dan&quot;</span>)
+    <span class="f">print</span>(line.<span class="f">popFront</span>() ?? <span class="s">&quot;nobody&quot;</span>)
+    <span class="f">print</span>(<span class="s">&quot;</span><span class="i">\{</span>line.length<span class="i">}</span><span class="s"> wait, </span><span class="i">\{</span>line[<span class="n">0</span>]<span class="i">}</span><span class="s"> is next&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:52"><i class="said" style="--at:6;--ch:4;--len:21"></i><i class="mark" data-n="1" style="--at:6;--ch:26"></i><i class="said" style="--at:7;--ch:10;--len:27"></i><i class="mark" data-n="2" style="--at:7;--ch:39"></i><i class="said" style="--at:8;--ch:34;--len:7"></i><i class="mark" data-n="3" style="--at:8;--ch:53"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Deque } from "std/collections/deque"
+
+fn main() -&gt; Int64 {
+    let mut line = Deque.of(["Ana", "Ben"])
+    line.pushBack("Cleo")
+    line.pushFront("Dan")
+    print(line.popFront() ?? "nobody")
+    print("\{line.length} wait, \{line[0]} is next")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">Dan</span>
+<span class="ol">3 wait, Ana is next</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 7: </span>Adds a value before the first one.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 8: </span>An <code>Option</code>, which is <code>None</code> for an empty deque.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 9: </span>An index counts from the front.</span></li></ol><p>An array can be a queue too, but <code><span class="w">removeAt(0)</span></code> moves every other element. A deque removes its first value in a constant number of steps on average.</p></div></section><section class="band" id="rings" data-key="rings"><h2>The last values</h2><div><p>A <code>Ring</code> keeps a fixed number of values. Each new value replaces the oldest:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/rings.vyrn">site/guide/rings.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:12;--cols:48"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Ring</span> } <span class="k">from</span> <span class="s">&quot;std/collections/ring&quot;</span>
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> recent: <span class="t">Ring</span>&lt;<span class="t">Int64</span>&gt; = <span class="t">Ring</span>.<span class="f">of</span>(<span class="n">3</span>)
+    <span class="k">for</span> degrees <span class="k">in</span> [<span class="n">18</span>, <span class="n">19</span>, <span class="n">21</span>, <span class="n">24</span>] {
+        recent.<span class="f">push</span>(degrees)
+    }
+    <span class="f">print</span>(recent.<span class="f">toArray</span>())
+    <span class="f">print</span>(<span class="s">&quot;newest </span><span class="i">\{</span>recent[recent.length - <span class="n">1</span>]<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:48"><i class="said" style="--at:4;--ch:34;--len:10"></i><i class="mark" data-n="1" style="--at:4;--ch:45"></i><i class="said" style="--at:6;--ch:8;--len:20"></i><i class="mark" data-n="2" style="--at:6;--ch:29"></i><i class="said" style="--at:9;--ch:20;--len:25"></i><i class="mark" data-n="3" style="--at:9;--ch:49"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Ring } from "std/collections/ring"
+
+fn main() -&gt; Int64 {
+    let mut recent: Ring&lt;Int64&gt; = Ring.of(3)
+    for degrees in [18, 19, 21, 24] {
+        recent.push(degrees)
+    }
+    print(recent.toArray())
+    print("newest \{recent[recent.length - 1]}")
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">[19, 21, 24]</span>
+<span class="ol">newest 24</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 5: </span>The number of values to keep.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 7: </span>Returns the value it replaced, or <code>None</code> while there is room.</span></li><li><i class="mark" data-n="3"></i><span><span class="sr-only">Line 10: </span>Index 0 is the oldest value.</span></li></ol></div></section><section class="band" id="heaps" data-key="heaps"><h2>Priority queues</h2><div><p>A <code>Heap</code> returns its smallest value first, in whatever order the values were added:</p><div class="plate block play" data-widget="playhero"><div class="plate-head"><a class="eyebrow src" href="https://github.com/vyrn-lang/vyrn/blob/main/site/guide/heaps.vyrn">site/guide/heaps.vyrn</a><span class="spacer"></span><span class="eyebrow" data-play-status>Built</span><button type="button" class="btn jsonly" data-play-reset>Reset</button><button type="button" class="btn primary jsonly" data-play-run title="Ctrl+Enter">Run</button></div><div class="editor" data-play-editor style="--rows:21;--cols:45"><pre class="code hl" aria-hidden="true"><code data-play-hl><span class="k">import</span> { print } <span class="k">from</span> <span class="s">&quot;std/io&quot;</span>
+<span class="k">import</span> { <span class="t">Heap</span> } <span class="k">from</span> <span class="s">&quot;std/collections/heap&quot;</span>
+
+<span class="k">type</span> <span class="t">Job</span> = { name: <span class="t">String</span>, due: <span class="t">Int64</span> }
+
+<span class="k">impl</span> <span class="t">Ord</span> <span class="k">for</span> <span class="t">Job</span> {
+    <span class="k">fn</span> <span class="f">less</span>(<span class="k">self</span>, other: <span class="t">Job</span>) -&gt; <span class="t">Bool</span> {
+        <span class="k">return</span> <span class="k">self</span>.due &lt; other.due
+    }
+}
+
+<span class="k">fn</span> <span class="f">main</span>() -&gt; <span class="t">Int64</span> {
+    <span class="k">let</span> <span class="k">mut</span> jobs: <span class="t">Heap</span>&lt;<span class="t">Job</span>&gt; = <span class="t">Heap</span>.<span class="f">of</span>([])
+    jobs.<span class="f">push</span>(<span class="t">Job</span> { name: <span class="s">&quot;paint&quot;</span>, due: <span class="n">9</span> })
+    jobs.<span class="f">push</span>(<span class="t">Job</span> { name: <span class="s">&quot;clean&quot;</span>, due: <span class="n">2</span> })
+    jobs.<span class="f">push</span>(<span class="t">Job</span> { name: <span class="s">&quot;repair&quot;</span>, due: <span class="n">5</span> })
+    <span class="k">while</span> <span class="k">let</span> <span class="t">Some</span>(job) = jobs.<span class="f">pop</span>() {
+        <span class="f">print</span>(<span class="s">&quot;day </span><span class="i">\{</span>job.due<span class="i">}</span><span class="s">: </span><span class="i">\{</span>job.name<span class="i">}</span><span class="s">&quot;</span>)
+    }
+    <span class="k">return</span> <span class="n">0</span>
+}</code><span class="marks" aria-hidden="true" style="--cols:45"><i class="said" style="--at:5;--ch:0;--len:16"></i><i class="mark" data-n="1" style="--at:5;--ch:19"></i><i class="said" style="--at:16;--ch:26;--len:10"></i><i class="mark" data-n="2" style="--at:16;--ch:39"></i></span></pre><textarea data-play-src readonly="readonly" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Vyrn source, editable after the first press">import { print } from "std/io"
+import { Heap } from "std/collections/heap"
+
+type Job = { name: String, due: Int64 }
+
+impl Ord for Job {
+    fn less(self, other: Job) -&gt; Bool {
+        return self.due &lt; other.due
+    }
+}
+
+fn main() -&gt; Int64 {
+    let mut jobs: Heap&lt;Job&gt; = Heap.of([])
+    jobs.push(Job { name: "paint", due: 9 })
+    jobs.push(Job { name: "clean", due: 2 })
+    jobs.push(Job { name: "repair", due: 5 })
+    while let Some(job) = jobs.pop() {
+        print("day \{job.due}: \{job.name}")
+    }
+    return 0
+}</textarea></div><div class="diags" data-play-diags hidden="hidden" aria-live="polite"></div><div class="out" data-play-out aria-live="polite"><span class="ol">day 2: clean</span>
+<span class="ol">day 5: repair</span>
+<span class="ol">day 9: paint</span></div></div><ol class="notes"><li><i class="mark" data-n="1"></i><span><span class="sr-only">Line 6: </span>The order of the heap. Here the job with the earliest day is the smallest.</span></li><li><i class="mark" data-n="2"></i><span><span class="sr-only">Line 17: </span>Removes the smallest value. <code><span class="w">jobs.peek()</span></code> returns a copy of it.</span></li></ol><p>Numbers and strings need no <code>impl Ord</code>. To take the largest value first, swap the two sides of the comparison in <code>less</code>.</p></div></section><nav aria-label="Chapters" class="pager"><a rel="prev" href="../guide/copies.html" data-key="prev"><span class="eyebrow">Previous</span> Copies, moves and storage</a><a rel="next" href="../guide/streams.html" data-key="next"><span class="eyebrow">Next</span> Streams</a></nav><aside class="onpage"><p class="eyebrow">On this page</p><nav aria-label="On this page" data-spy=""><ul><li data-key="#arrays"><a href="#arrays">Arrays</a></li><li data-key="#work"><a href="#work">Work on a whole array</a></li><li data-key="#small"><a href="#small">Small arrays</a></li><li data-key="#maps"><a href="#maps">Maps</a></li><li data-key="#mapwork"><a href="#mapwork">Count, test and remove</a></li><li data-key="#keys"><a href="#keys">Your type as a key</a></li><li data-key="#sets"><a href="#sets">Sets</a></li><li data-key="#queues"><a href="#queues">Queues</a></li><li data-key="#rings"><a href="#rings">The last values</a></li><li data-key="#heaps"><a href="#heaps">Priority queues</a></li></ul></nav></aside></main><footer class="foot"><span>Copyright 2026 vyrn-lang. MIT or Apache-2.0.</span><a href="../releases.html"><svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="24" cy="8" r="2"/><path d="M2 18L18 2h12v12L14 30Z"/></g></svg> Releases</a><span>Early. No versioned release yet.</span></footer></div></div>
+</body>
+</html>
